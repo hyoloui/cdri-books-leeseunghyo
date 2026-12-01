@@ -50,7 +50,14 @@ export default function SearchForm() {
           />
         </div>
       </div>
-      <DetailSearch onSearch={runSearch} />
+      <DetailSearch
+        onSearch={(query, nextTarget) => {
+          if (!runSearch(query, nextTarget)) return false
+          // 전체 검색과 상세 검색은 동시에 쓸 수 없어, 치기만 한 전체 검색어도 비운다.
+          setInput('')
+          return true
+        }}
+      />
     </div>
   )
 }
