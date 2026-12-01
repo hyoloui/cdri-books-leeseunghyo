@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router'
-import { cn } from '../lib/cn'
+import { cn } from '@/lib/cn'
 
 type Props = {
   searchHref: string

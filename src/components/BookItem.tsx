@@ -1,9 +1,9 @@
-import type { Book } from '../api/books'
-import chevronIcon from '../assets/icon-chevron.svg'
-import likeFillIcon from '../assets/icon-like-fill.svg'
-import likeLineIcon from '../assets/icon-like-line.svg'
+import type { Book } from '@/api/books'
+import chevronIcon from '@/assets/icon-chevron.svg'
+import likeFillIcon from '@/assets/icon-like-fill.svg'
+import likeLineIcon from '@/assets/icon-like-line.svg'
 import { displayPrice, formatPrice, hasDiscount } from './bookPrice'
-import { cn } from '../lib/cn'
+import { cn } from '@/lib/cn'
 import { buttonStyles } from './buttonStyles'
 
 type Props = {

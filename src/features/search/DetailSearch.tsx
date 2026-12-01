@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { buttonStyles } from '../../components/buttonStyles'
-import { cn } from '../../lib/cn'
+import { buttonStyles } from '@/components/buttonStyles'
+import { cn } from '@/lib/cn'
 import DetailSearchPopup, { type DetailSearchTarget } from './DetailSearchPopup'
 import { useSearchConditions } from './useSearchConditions'
 

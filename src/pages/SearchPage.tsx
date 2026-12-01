@@ -1,15 +1,15 @@
 import { useEffect } from 'react'
-import BookItem from '../components/BookItem'
-import EmptyState from '../components/EmptyState'
-import ResultCount from '../components/ResultCount'
-import { useLastSearchStore } from '../features/search/lastSearchStore'
-import { cn } from '../lib/cn'
-import SearchForm from '../features/search/SearchForm'
-import { useBookSearch } from '../features/search/useBookSearch'
+import BookItem from '@/components/BookItem'
+import EmptyState from '@/components/EmptyState'
+import ResultCount from '@/components/ResultCount'
+import { useLastSearchStore } from '@/features/search/lastSearchStore'
+import { cn } from '@/lib/cn'
+import SearchForm from '@/features/search/SearchForm'
+import { useBookSearch } from '@/features/search/useBookSearch'
 import {
   serializeSearchConditions,
   useSearchConditions,
-} from '../features/search/useSearchConditions'
+} from '@/features/search/useSearchConditions'
 
 const noop = () => {}
 

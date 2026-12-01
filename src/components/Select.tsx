@@ -1,6 +1,6 @@
 import { useId, useState, type KeyboardEvent } from 'react'
-import chevronIcon from '../assets/icon-chevron.svg'
-import { cn } from '../lib/cn'
+import chevronIcon from '@/assets/icon-chevron.svg'
+import { cn } from '@/lib/cn'
 
 type Option<T extends string> = { value: T; label: string }
 

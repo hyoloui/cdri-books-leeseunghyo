@@ -1,10 +1,10 @@
 // 상세검색 버튼을 감싼 relative 요소를 기준으로 버튼 아래에 뜬다.
 import { useId } from 'react'
-import type { SearchTarget } from '../../api/books'
-import closeGrayIcon from '../../assets/icon-close-gray.svg'
-import { buttonStyles } from '../../components/buttonStyles'
-import Select from '../../components/Select'
-import { cn } from '../../lib/cn'
+import type { SearchTarget } from '@/api/books'
+import closeGrayIcon from '@/assets/icon-close-gray.svg'
+import { buttonStyles } from '@/components/buttonStyles'
+import Select from '@/components/Select'
+import { cn } from '@/lib/cn'
 
 export type DetailSearchTarget = Exclude<SearchTarget, 'isbn'>
 

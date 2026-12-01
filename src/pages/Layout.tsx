@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router'
-import Header from '../components/Header'
-import { useLastSearchStore } from '../features/search/lastSearchStore'
+import Header from '@/components/Header'
+import { useLastSearchStore } from '@/features/search/lastSearchStore'
 
 export default function Layout() {
   const lastSearch = useLastSearchStore((state) => state.search)

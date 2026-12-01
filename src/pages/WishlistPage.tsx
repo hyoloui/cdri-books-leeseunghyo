@@ -1,5 +1,5 @@
-import EmptyState from '../components/EmptyState'
-import ResultCount from '../components/ResultCount'
+import EmptyState from '@/components/EmptyState'
+import ResultCount from '@/components/ResultCount'
 
 export default function WishlistPage() {
   return (

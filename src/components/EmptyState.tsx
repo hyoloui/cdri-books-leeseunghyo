@@ -1,4 +1,4 @@
-import bookIcon from '../assets/icon-book.svg'
+import bookIcon from '@/assets/icon-book.svg'
 
 type Props = {
   message: string

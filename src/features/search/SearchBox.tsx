@@ -1,8 +1,8 @@
 import { useId, useRef } from 'react'
-import closeIcon from '../../assets/icon-close.svg'
-import searchIcon from '../../assets/icon-search.svg'
-import { buttonStyles } from '../../components/buttonStyles'
-import { cn } from '../../lib/cn'
+import closeIcon from '@/assets/icon-close.svg'
+import searchIcon from '@/assets/icon-search.svg'
+import { buttonStyles } from '@/components/buttonStyles'
+import { cn } from '@/lib/cn'
 
 type Props = {
   value: string
