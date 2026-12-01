@@ -26,10 +26,14 @@ export default function SearchForm() {
     const query = keyword.trim()
     if (!query) return
     // 전체 검색은 target을 지워 상세 검색 조건을 초기화한다.
-    setConditions({ q: query, target: null })
+    // 지금과 같은 조건이면 히스토리에 쌓지 않는다(nuqs는 값이 같아도 push하므로 replace로 바꾼다).
+    const isSameSearch = query === q && target === null
+    setConditions({ q: query, target: null }, { history: isSameSearch ? 'replace' : 'push' })
     addKeyword(query)
     setInput(query)
-    // 패널은 SearchBox가 검색 후 입력창 포커스를 빼면(onBlur) 닫힌다.
+    // 검색이 실행됐을 때만 포커스(입력창이든 최근 검색어 버튼이든)를 빼서 패널을 닫는다(onBlur).
+    // 다시 누르면 포커스가 들어와 다시 열린다.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
   }
 
   return (

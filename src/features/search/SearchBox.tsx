@@ -44,8 +44,6 @@ export default function SearchBox({
         onSubmit={(e) => {
           e.preventDefault()
           onSubmit()
-          // 검색 후 포커스를 빼서 패널을 닫는다. 다시 누르면 포커스가 들어와 다시 열린다.
-          inputRef.current?.blur()
         }}
         className="flex h-[50px] items-center gap-[11px] pl-2.5"
       >
@@ -74,10 +72,7 @@ export default function SearchBox({
             <li key={keyword} className="flex h-10 items-center justify-between">
               <button
                 type="button"
-                onClick={() => {
-                  onSelectKeyword(keyword)
-                  inputRef.current?.blur()
-                }}
+                onClick={() => onSelectKeyword(keyword)}
                 className="text-caption text-text-subtitle"
               >
                 {keyword}

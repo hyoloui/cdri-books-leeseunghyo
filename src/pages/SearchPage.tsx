@@ -67,7 +67,8 @@ export default function SearchPage() {
       <div className="mt-7">
         <SearchForm />
       </div>
-      <div className="mt-6">
+      {/* 검색 중에는 "총 0건"이 잠깐 보이지 않게 숨긴다. invisible은 자리를 남겨 레이아웃이 흔들리지 않는다. */}
+      <div className={`mt-6 ${q !== '' && isPending ? 'invisible' : ''}`}>
         <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} />
       </div>
       {content}

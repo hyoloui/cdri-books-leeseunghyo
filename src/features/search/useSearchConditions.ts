@@ -1,11 +1,17 @@
 // 검색 조건을 URL 쿼리스트링에서 읽고 쓴다: /?q=검색어&target=title
-import { createSerializer, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs'
+import { createParser, createSerializer, parseAsStringLiteral, useQueryStates } from 'nuqs'
 import type { DetailSearchTarget } from './DetailSearchPopup'
 
 const targets: DetailSearchTarget[] = ['title', 'person', 'publisher']
 
+// 주소에 공백만 들어와도(?q=%20%20) 빈 검색어로 읽히도록, 읽는 곳 한 군데에서 앞뒤 공백을 지운다.
+const parseAsTrimmedString = createParser({
+  parse: (value) => value.trim(),
+  serialize: (value: string) => value,
+})
+
 const searchParams = {
-  q: parseAsString.withDefault(''),
+  q: parseAsTrimmedString.withDefault(''),
   // 목록에 없는 값(?target=abc)은 null, 즉 조건 없음으로 읽힌다.
   target: parseAsStringLiteral(targets),
 }
