@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { rehydrateOnOtherTabChange } from '../../lib/persist'
 import { addKeyword, removeKeyword } from './recentKeywords'
 
 type RecentSearchState = {
@@ -19,3 +20,5 @@ export const useRecentSearchStore = create<RecentSearchState>()(
     { name: 'cdri-recent-searches', version: 1 },
   ),
 )
+
+rehydrateOnOtherTabChange(useRecentSearchStore)
