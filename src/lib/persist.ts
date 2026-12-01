@@ -1,3 +1,18 @@
+import type { StateStorage } from 'zustand/middleware'
+
+// 용량 초과나 저장 차단으로 쓰기가 실패해도 검색 같은 화면 동작은 끊기지 않게 한다.
+export const safeLocalStorage: StateStorage = {
+  getItem: (name) => localStorage.getItem(name),
+  setItem: (name, value) => {
+    try {
+      localStorage.setItem(name, value)
+    } catch {
+      // 저장하지 못하면 이번 실행 동안 메모리에만 남는다.
+    }
+  },
+  removeItem: (name) => localStorage.removeItem(name),
+}
+
 type PersistedStore = {
   persist: { getOptions: () => { name?: string }; rehydrate: () => unknown }
 }
