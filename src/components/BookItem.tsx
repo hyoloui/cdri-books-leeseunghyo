@@ -2,7 +2,7 @@ import type { Book } from '../api/books'
 import chevronIcon from '../assets/icon-chevron.svg'
 import likeFillIcon from '../assets/icon-like-fill.svg'
 import likeLineIcon from '../assets/icon-like-line.svg'
-import { formatPrice, hasDiscount } from './bookPrice'
+import { displayPrice, formatPrice, hasDiscount } from './bookPrice'
 import { buttonStyles } from './buttonStyles'
 
 type Props = {
@@ -74,8 +74,7 @@ export default function BookItem({
             {authors}
           </p>
         </div>
-        {/* 접힌 모습은 가격 칸이 하나라 할인 중이면 판매가를 보여 준다. */}
-        <p className="text-title3">{formatPrice(discounted ? book.salePrice : book.price)}</p>
+        <p className="text-title3">{formatPrice(displayPrice(book))}</p>
         <div className="ml-[58px] flex gap-2">
           <a
             href={book.url}
@@ -120,7 +119,8 @@ export default function BookItem({
           <div className="flex items-center gap-2">
             <dt className="text-small text-text-subtitle">원가</dt>
             <dd className={`text-title3 font-medium ${discounted ? 'line-through' : ''}`}>
-              {formatPrice(book.price)}
+              {/* 할인이 아니면 가격 줄이 하나뿐이라 접힌 모습과 같은 가격을 보여 준다. */}
+              {formatPrice(discounted ? book.price : displayPrice(book))}
             </dd>
           </div>
           {discounted && (
