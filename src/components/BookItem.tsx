@@ -24,14 +24,15 @@ export default function BookItem({
   const discounted = hasDiscount(book)
   const authors = book.authors.join(', ')
 
-  // 두 모습에서 함께 쓰는 하트와 상세보기 버튼
+  // 두 모습에서 함께 쓰는 하트와 상세보기 버튼.
+  // 접힌 모습의 하트는 16px로 작아서, 버튼을 24px로 키우고 4px 바깥으로 빼 하트 위치는 그대로 둔다.
   const heartButton = (
     <button
       type="button"
       onClick={onToggleWish}
-      aria-label="찜하기"
+      aria-label={`${book.title} 찜하기`}
       aria-pressed={isWished}
-      className="absolute top-0 right-0"
+      className={`absolute flex size-6 items-center justify-center ${isExpanded ? 'top-0 right-0' : '-top-1 -right-1'}`}
     >
       <img
         src={isWished ? likeFillIcon : likeLineIcon}
@@ -44,6 +45,7 @@ export default function BookItem({
     <button
       type="button"
       onClick={onToggleExpand}
+      aria-label={`${book.title} 상세보기`}
       aria-expanded={isExpanded}
       className={`${buttonStyles.secondaryLarge} w-[115px]`}
     >
@@ -66,9 +68,14 @@ export default function BookItem({
           />
           {heartButton}
         </div>
-        <div className="ml-12 flex min-w-0 flex-1 items-center gap-4">
-          <h3 className="truncate text-title3">{book.title}</h3>
-          <p className="shrink-0 text-body2 text-text-secondary">{authors}</p>
+        <div className="mr-4 ml-12 flex min-w-0 flex-1 items-center gap-4">
+          {/* truncate는 넘친 글자를 잘라 내므로, 행간을 글자보다 크게 두어 g·y 아랫부분이 잘리지 않게 한다.
+              줄이 가운데 정렬이라 글자 위치는 그대로다. */}
+          <h3 className="truncate text-title3 leading-6">{book.title}</h3>
+          {/* 저자가 여러 명이어도 제목이 밀려 사라지지 않게 저자 폭을 제한한다 */}
+          <p className="max-w-50 shrink-0 truncate text-body2 leading-5 text-text-secondary">
+            {authors}
+          </p>
         </div>
         {/* 접힌 모습은 가격이 하나라서, 할인 중이면 판매가를 보여 준다 */}
         <p className="text-title3">{formatPrice(discounted ? book.salePrice : book.price)}</p>
@@ -77,6 +84,7 @@ export default function BookItem({
             href={book.url}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`${book.title} 구매하기`}
             className={`${buttonStyles.primaryLarge} w-[115px]`}
           >
             구매하기
@@ -130,6 +138,7 @@ export default function BookItem({
           href={book.url}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={`${book.title} 구매하기`}
           className={`${buttonStyles.primaryLarge} mt-7 w-60`}
         >
           구매하기
