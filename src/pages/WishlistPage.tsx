@@ -1,4 +1,3 @@
-// 내가 찜한 책 화면: 지금은 자리만 잡아 둔다(찜 목록은 다음 단위에서 붙인다).
 import EmptyState from '../components/EmptyState'
 import ResultCount from '../components/ResultCount'
 

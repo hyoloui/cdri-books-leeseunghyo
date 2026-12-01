@@ -1,7 +1,5 @@
-// 책 검색 기능만 담당한다: 카카오 응답 타입, 앱 전용 Book 변환, 검색 함수.
 import { kakaoGet } from './client'
 
-// 카카오 책 검색 API 응답 (사용하는 필드만 정의)
 export type KakaoDocument = {
   title: string
   contents: string
@@ -19,7 +17,7 @@ type KakaoResponse = {
   documents: KakaoDocument[]
 }
 
-// 앱 전용 도서 타입. JSON으로 저장할 수 있는 순수 객체만 쓴다.
+// 찜한 책을 localStorage에 저장하므로 JSON으로 바꿀 수 있는 값만 둔다.
 export type Book = {
   id: string
   title: string
@@ -48,7 +46,7 @@ export type SearchResult = {
   pageableCount: number
 }
 
-// isbn이 비어 있는 책은 url을 id로 쓴다.
+// isbn이 빈 책도 있어 id가 비지 않도록 url로 대신한다.
 export function toBook(doc: KakaoDocument): Book {
   return {
     id: doc.isbn || doc.url,

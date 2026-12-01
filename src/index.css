@@ -1,57 +1,52 @@
 @import "tailwindcss";
 
-/* 시안(Figma Style 페이지)의 값을 Tailwind 테마 변수로 옮긴다.
-   --color-primary 는 bg-primary·text-primary·border-primary 같은 클래스가 된다. */
+/* 토큰 이름은 Figma 스타일 이름을 따른다(Text/Primary는 --color-text-primary, Title1은 --text-title1). */
 @theme {
   --font-sans: "Noto Sans KR", sans-serif;
 
-  /* 색상: 주석은 Figma 변수 이름 */
-  --color-primary: #4880ee; /* Palette/Primary */
-  --color-red: #e84118; /* Red */
-  --color-light-gray: #f2f4f6; /* Palette/LightGray */
-  --color-white: #ffffff; /* Palette/White */
-  --color-black: #222222; /* Palette/Black */
-  --color-text-title: #1a1e27; /* Text/Title */
-  --color-text-primary: #353c49; /* Text/Primary */
-  --color-text-secondary: #6d7582; /* Text/Secondary */
-  --color-text-subtitle: #8d94a0; /* Text/Subtitle */
-  --color-ui-gray: #b1b8c0; /* UI/Gray */
-  --color-divider: #d2d6da; /* 변수 없음, 구분선·셀렉트 밑줄 */
+  --color-primary: #4880ee;
+  --color-red: #e84118;
+  --color-light-gray: #f2f4f6;
+  --color-white: #ffffff;
+  --color-black: #222222;
+  --color-text-title: #1a1e27;
+  --color-text-primary: #353c49;
+  --color-text-secondary: #6d7582;
+  --color-text-subtitle: #8d94a0;
+  --color-ui-gray: #b1b8c0;
+  --color-divider: #d2d6da; /* Figma 변수가 없어 시안에서 잰 값이다. */
 
-  /* 타이포그래피: 시안 스타일 이름 그대로. text-title1 하나로 크기·행간·굵기가 함께 들어간다 */
-  --text-title1: 24px; /* Title1 */
+  --text-title1: 24px;
   --text-title1--line-height: 24px;
   --text-title1--font-weight: 700;
-  --text-title2: 22px; /* Title2 */
+  --text-title2: 22px;
   --text-title2--line-height: 24px;
   --text-title2--font-weight: 700;
-  --text-title3: 18px; /* Title3 */
+  --text-title3: 18px;
   --text-title3--line-height: 18px;
   --text-title3--font-weight: 700;
-  --text-body1: 20px; /* Body1 */
+  --text-body1: 20px;
   --text-body1--line-height: 20px;
   --text-body1--font-weight: 500;
-  --text-body2: 14px; /* Body2 */
+  --text-body2: 14px;
   --text-body2--line-height: 14px;
   --text-body2--font-weight: 500;
-  --text-body2-bold: 14px; /* Body2 Bold */
+  --text-body2-bold: 14px;
   --text-body2-bold--line-height: 14px;
   --text-body2-bold--font-weight: 700;
-  --text-caption: 16px; /* Caption */
+  --text-caption: 16px;
   --text-caption--line-height: 16px;
   --text-caption--font-weight: 500;
-  --text-small: 10px; /* Small */
+  --text-small: 10px;
   --text-small--line-height: 10px;
   --text-small--font-weight: 500;
 
-  /* 본문 최대 폭: max-w-content */
   --container-content: 960px;
 
-  /* 팝업 그림자: 시안에서 정확한 값을 읽지 못해 비슷하게 맞춘 값 */
+  /* 시안에서 그림자 값을 읽지 못해 눈으로 맞춘 값이다. */
   --shadow-popup: 0 4px 14px rgb(0 0 0 / 0.15);
 
-  /* 모서리는 Tailwind 기본값이 시안과 같아 그대로 쓴다:
-     rounded-sm 4px, rounded-lg 8px, rounded-3xl 24px, rounded-full 알약 */
+  /* 모서리는 Tailwind 기본값(rounded-sm·lg·3xl)이 시안과 같아 토큰을 따로 두지 않는다. */
 }
 
 @layer base {
@@ -60,8 +55,7 @@
     color: var(--color-text-primary);
   }
 
-  /* Tailwind v4는 버튼 커서를 기본(화살표)으로 두므로, 누를 수 있는 요소에 한곳에서 손가락 커서를 준다.
-     링크(a)는 브라우저 기본이 이미 손가락이다. */
+  /* Tailwind v4는 버튼 커서를 화살표로 두므로 손가락 커서로 되돌린다. */
   button:not(:disabled),
   [role="button"]:not(:disabled),
   select:not(:disabled) {
@@ -71,7 +65,7 @@
     cursor: not-allowed;
   }
 
-  /* 키보드로 이동했을 때만 보이는 포커스 링. 모든 요소가 같은 모양이고, outline이라 크기가 변하지 않는다. */
+  /* outline은 요소 크기에 들어가지 않아 링이 생겨도 주변이 밀리지 않는다. */
   :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;

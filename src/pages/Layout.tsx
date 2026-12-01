@@ -1,4 +1,3 @@
-// 공통 레이아웃: 헤더 아래에 현재 경로의 화면(Outlet)을 그린다.
 import { Outlet } from 'react-router'
 import Header from '../components/Header'
 import { useLastSearchStore } from '../features/search/lastSearchStore'

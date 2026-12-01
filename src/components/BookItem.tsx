@@ -1,4 +1,3 @@
-// 도서 항목: 접힘(한 줄)과 펼침(상세보기) 두 모습. 펼침·찜 여부와 클릭 동작은 모두 props로 받는다.
 import type { Book } from '../api/books'
 import chevronIcon from '../assets/icon-chevron.svg'
 import likeFillIcon from '../assets/icon-like-fill.svg'
@@ -24,8 +23,7 @@ export default function BookItem({
   const discounted = hasDiscount(book)
   const authors = book.authors.join(', ')
 
-  // 두 모습에서 함께 쓰는 하트와 상세보기 버튼.
-  // 접힌 모습의 하트는 16px로 작아서, 버튼을 24px로 키우고 4px 바깥으로 빼 하트 위치는 그대로 둔다.
+  // 접힌 하트(16px)는 누르기 어려워 버튼만 24px로 키우고 4px 바깥으로 빼 하트 위치는 그대로 둔다.
   const heartButton = (
     <button
       type="button"
@@ -69,15 +67,14 @@ export default function BookItem({
           {heartButton}
         </div>
         <div className="mr-4 ml-12 flex min-w-0 flex-1 items-center gap-4">
-          {/* truncate는 넘친 글자를 잘라 내므로, 행간을 글자보다 크게 두어 g·y 아랫부분이 잘리지 않게 한다.
-              줄이 가운데 정렬이라 글자 위치는 그대로다. */}
+          {/* truncate가 넘친 부분을 잘라 내므로 행간을 키워 g·y 아랫부분을 살린다. */}
           <h3 className="truncate text-title3 leading-6">{book.title}</h3>
-          {/* 저자가 여러 명이어도 제목이 밀려 사라지지 않게 저자 폭을 제한한다 */}
+          {/* 저자가 많아도 제목이 밀려 사라지지 않게 저자 폭을 제한한다. */}
           <p className="max-w-50 shrink-0 truncate text-body2 leading-5 text-text-secondary">
             {authors}
           </p>
         </div>
-        {/* 접힌 모습은 가격이 하나라서, 할인 중이면 판매가를 보여 준다 */}
+        {/* 접힌 모습은 가격 칸이 하나라 할인 중이면 판매가를 보여 준다. */}
         <p className="text-title3">{formatPrice(discounted ? book.salePrice : book.price)}</p>
         <div className="ml-[58px] flex gap-2">
           <a
@@ -126,7 +123,6 @@ export default function BookItem({
               {formatPrice(book.price)}
             </dd>
           </div>
-          {/* 시안 주석: 할인가가 없으면 미노출 */}
           {discounted && (
             <div className="flex items-center gap-2">
               <dt className="text-small text-text-subtitle">할인가</dt>

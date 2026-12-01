@@ -1,4 +1,3 @@
-// 빈 상태: 책 아이콘과 안내 문구("검색된 결과가 없습니다." 등).
 import bookIcon from '../assets/icon-book.svg'
 
 type Props = {
