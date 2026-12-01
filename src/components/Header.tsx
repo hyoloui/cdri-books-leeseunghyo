@@ -1,13 +1,15 @@
-import { NavLink } from 'react-router'
+import { NavLink, useLocation } from 'react-router'
 
 type Props = {
   searchHref: string
 }
 
 export default function Header({ searchHref }: Props) {
+  const { pathname } = useLocation()
+  // nuqs가 바꾼 주소를 라우터가 몰라 같은 주소도 새로 쌓으므로, 지금 있는 화면의 탭은 replace로 이동한다.
   const tabs = [
-    { label: '도서 검색', to: searchHref },
-    { label: '내가 찜한 책', to: '/wishlist' },
+    { label: '도서 검색', to: searchHref, replace: pathname === '/' },
+    { label: '내가 찜한 책', to: '/wishlist', replace: pathname === '/wishlist' },
   ]
 
   return (
@@ -19,6 +21,7 @@ export default function Header({ searchHref }: Props) {
           <NavLink
             key={tab.label}
             to={tab.to}
+            replace={tab.replace}
             className={({ isActive }) =>
               `border-b pb-2 text-body1 transition-colors ${isActive ? 'border-primary' : 'border-transparent hover:border-ui-gray'}`
             }
