@@ -24,6 +24,11 @@ describe('addKeyword', () => {
     const eight = ['8', '7', '6', '5', '4', '3', '2', '1']
     expect(addKeyword(eight, '9')).toEqual(['9', '8', '7', '6', '5', '4', '3', '2'])
   })
+
+  it('8개가 꽉 찼을 때 이미 있는 검색어를 넣으면 맨 앞으로 옮기고 아무것도 지우지 않는다', () => {
+    const eight = ['8', '7', '6', '5', '4', '3', '2', '1']
+    expect(addKeyword(eight, '3')).toEqual(['3', '8', '7', '6', '5', '4', '2', '1'])
+  })
 })
 
 describe('removeKeyword', () => {
