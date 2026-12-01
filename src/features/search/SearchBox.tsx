@@ -38,7 +38,7 @@ export default function SearchBox({
         if (!e.currentTarget.contains(e.relatedTarget)) onBlur()
       }}
       // 링을 입력창이 아니라 상자에 줘야 알약 모양을 따라 그려진다.
-      className={`w-120 bg-light-gray focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-primary ${isOpen ? 'rounded-3xl' : 'rounded-full'}`}
+      className={`w-120 bg-light-gray focus-within:outline-1 focus-within:outline-offset-1 focus-within:outline-primary ${isOpen ? 'rounded-3xl' : 'rounded-full'}`}
     >
       <form
         onSubmit={(e) => {
