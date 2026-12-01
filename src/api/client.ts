@@ -1,4 +1,3 @@
-// 카카오 API에 요청하는 방법(주소, 인증 헤더, 오류 처리)만 담당한다.
 const BASE_URL = 'https://dapi.kakao.com'
 
 export class ApiError extends Error {

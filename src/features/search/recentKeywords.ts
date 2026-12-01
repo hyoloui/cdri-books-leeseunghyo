@@ -1,7 +1,5 @@
-// 최근 검색어 목록 규칙. 저장소와 떼어 둔 순수 함수라서 단위 테스트로 확인한다.
 export const MAX_RECENT_KEYWORDS = 8
 
-// 앞뒤 공백을 지우고, 빈 문자열은 무시하고, 이미 있으면 맨 앞으로 옮기고, 8개를 넘으면 오래된 것부터 지운다.
 export function addKeyword(keywords: string[], keyword: string): string[] {
   const trimmed = keyword.trim()
   if (!trimmed) return keywords
@@ -10,4 +8,9 @@ export function addKeyword(keywords: string[], keyword: string): string[] {
 
 export function removeKeyword(keywords: string[], keyword: string): string[] {
   return keywords.filter((k) => k !== keyword)
+}
+
+// 손으로 고치거나 깨진 저장값을 그대로 쓰면 화면 전체가 멈추므로, 문자열 배열이 아니면 빈 목록으로 시작한다.
+export function toKeywords(value: unknown): string[] {
+  return Array.isArray(value) && value.every((k) => typeof k === 'string') ? value : []
 }

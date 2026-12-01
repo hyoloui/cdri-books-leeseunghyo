@@ -1,12 +1,10 @@
-// 상세 검색 팝업: 검색 조건 셀렉트, 밑줄 입력창, 검색하기 버튼, 닫기 X.
-// 상세검색 버튼을 감싼 relative 요소를 기준으로 버튼 바로 아래 가운데에 뜬다.
+// 상세검색 버튼을 감싼 relative 요소를 기준으로 버튼 아래에 뜬다.
 import { useId } from 'react'
 import type { SearchTarget } from '../../api/books'
 import chevronIcon from '../../assets/icon-chevron.svg'
 import closeGrayIcon from '../../assets/icon-close-gray.svg'
 import { buttonStyles } from '../../components/buttonStyles'
 
-// 상세 검색에서 고를 수 있는 조건. API의 target 중 isbn만 화면에 없다.
 export type DetailSearchTarget = Exclude<SearchTarget, 'isbn'>
 
 const targetOptions: { value: DetailSearchTarget; label: string }[] = [
@@ -44,7 +42,7 @@ export default function DetailSearchPopup({
         type="button"
         onClick={onClose}
         aria-label="상세 검색 닫기"
-        className="absolute top-2 right-2"
+        className={`absolute top-2 right-2 ${buttonStyles.icon}`}
       >
         <img src={closeGrayIcon} alt="" width={20} height={20} />
       </button>
@@ -60,12 +58,12 @@ export default function DetailSearchPopup({
             검색 조건
           </label>
           <div className="relative">
-            {/* 기본 셀렉트의 화살표를 숨기고(appearance-none) 시안의 꺾쇠를 겹쳐 놓는다 */}
             <select
               id={`${id}-target`}
               value={target}
               onChange={(e) => onTargetChange(e.target.value as DetailSearchTarget)}
-              className="h-9 w-25 appearance-none border-b border-divider bg-white pl-2 text-body2-bold"
+              // 밑줄 모양 입력이라 포커스도 사각 링 대신 밑줄로 보여 준다.
+              className="h-9 w-25 appearance-none border-b border-divider bg-white pl-2 text-body2-bold outline-none transition-colors hover:border-ui-gray focus:border-b-2 focus:border-primary"
             >
               {targetOptions.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -88,7 +86,7 @@ export default function DetailSearchPopup({
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder="검색어 입력"
-            className="h-9 w-52 border-b border-primary pl-2 text-body2 placeholder:text-text-subtitle"
+            className="h-9 w-52 border-b border-primary pl-2 text-body2 outline-none placeholder:text-text-subtitle focus:border-b-2"
           />
         </div>
 

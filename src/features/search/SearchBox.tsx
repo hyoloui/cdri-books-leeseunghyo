@@ -1,13 +1,12 @@
-// 전체 검색 입력창과 최근 검색어 목록. 열림(isRecentOpen)이고 목록이 있으면 입력창 아래로 패널이 펼쳐진다.
 import { useId, useRef } from 'react'
 import closeIcon from '../../assets/icon-close.svg'
 import searchIcon from '../../assets/icon-search.svg'
+import { buttonStyles } from '../../components/buttonStyles'
 
 type Props = {
   value: string
   onChange: (value: string) => void
   onSubmit: () => void
-  // 포커스가 검색창 영역(입력창과 최근 검색어 버튼)에 들어오고 나갈 때 알린다. 열지는 부모가 정한다.
   onFocus: () => void
   onBlur: () => void
   isRecentOpen: boolean
@@ -34,11 +33,12 @@ export default function SearchBox({
   return (
     <div
       onFocus={onFocus}
-      // 입력창 → 최근 검색어 버튼처럼 영역 안에서 옮겨 갈 때는 알리지 않는다.
+      // 포커스가 입력창에서 최근 검색어 버튼으로 옮겨 가도 패널이 닫히지 않게, 영역 밖으로 나갈 때만 알린다.
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) onBlur()
       }}
-      className={`w-120 bg-light-gray ${isOpen ? 'rounded-3xl' : 'rounded-full'}`}
+      // 링을 입력창이 아니라 상자에 줘야 알약 모양을 따라 그려진다.
+      className={`w-120 bg-light-gray focus-within:outline-1 focus-within:outline-offset-1 focus-within:outline-primary ${isOpen ? 'rounded-3xl' : 'rounded-full'}`}
     >
       <form
         onSubmit={(e) => {
@@ -57,14 +57,14 @@ export default function SearchBox({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="검색어를 입력하세요"
-          className="h-full flex-1 bg-transparent pr-5 text-caption text-black placeholder:text-text-subtitle"
+          className="h-full flex-1 bg-transparent pr-5 text-caption text-black outline-none placeholder:text-text-subtitle"
         />
       </form>
 
       {isOpen && (
         <ul
           aria-label="최근 검색어"
-          // 패널을 눌러도 입력창 포커스를 유지한다. 그러지 않으면 blur로 패널이 먼저 닫혀 클릭이 사라진다.
+          // 누르는 순간 입력창이 blur되면 패널이 먼저 닫혀 클릭이 사라지므로 포커스를 지킨다.
           onMouseDown={(e) => e.preventDefault()}
           className="pt-1.5 pr-[25px] pb-4 pl-[51px]"
         >
@@ -73,18 +73,19 @@ export default function SearchBox({
               <button
                 type="button"
                 onClick={() => onSelectKeyword(keyword)}
-                className="text-caption text-text-subtitle"
+                className="text-caption text-text-subtitle transition-colors hover:text-text-primary"
               >
                 {keyword}
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  // 키보드로 지우면 포커스가 사라지므로 입력창으로 돌려 패널을 열린 채로 둔다.
+                  // 키보드로 지우면 포커스가 사라지므로 입력창으로 돌려 패널을 연 채로 둔다.
                   inputRef.current?.focus()
                   onDeleteRecent(keyword)
                 }}
                 aria-label={`${keyword} 삭제`}
+                className={buttonStyles.icon}
               >
                 <img src={closeIcon} alt="" width={24} height={24} />
               </button>

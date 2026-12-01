@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addKeyword, removeKeyword } from './recentKeywords'
+import { addKeyword, removeKeyword, toKeywords } from './recentKeywords'
 
 describe('addKeyword', () => {
   it('새 검색어를 맨 앞에 넣는다', () => {
@@ -38,5 +38,19 @@ describe('removeKeyword', () => {
 
   it('없는 검색어를 지우면 그대로다', () => {
     expect(removeKeyword(['a'], 'z')).toEqual(['a'])
+  })
+})
+
+describe('toKeywords', () => {
+  it('문자열 배열이면 그대로 쓴다', () => {
+    expect(toKeywords(['a', 'b'])).toEqual(['a', 'b'])
+  })
+
+  it('깨진 저장값은 빈 목록으로 바꾼다', () => {
+    expect(toKeywords('a')).toEqual([])
+    expect(toKeywords(undefined)).toEqual([])
+    expect(toKeywords(null)).toEqual([])
+    expect(toKeywords(['a', 1])).toEqual([])
+    expect(toKeywords({ 0: 'a' })).toEqual([])
   })
 })
