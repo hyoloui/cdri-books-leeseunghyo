@@ -1,1 +1,62 @@
 @import "tailwindcss";
+
+/* 시안(Figma Style 페이지)의 값을 Tailwind 테마 변수로 옮긴다.
+   --color-primary 는 bg-primary·text-primary·border-primary 같은 클래스가 된다. */
+@theme {
+  --font-sans: "Noto Sans KR", sans-serif;
+
+  /* 색상: 주석은 Figma 변수 이름 */
+  --color-primary: #4880ee; /* Palette/Primary */
+  --color-red: #e84118; /* Red */
+  --color-light-gray: #f2f4f6; /* Palette/LightGray */
+  --color-white: #ffffff; /* Palette/White */
+  --color-black: #222222; /* Palette/Black */
+  --color-text-title: #1a1e27; /* Text/Title */
+  --color-text-primary: #353c49; /* Text/Primary */
+  --color-text-secondary: #6d7582; /* Text/Secondary */
+  --color-text-subtitle: #8d94a0; /* Text/Subtitle */
+  --color-ui-gray: #b1b8c0; /* UI/Gray */
+  --color-divider: #d2d6da; /* 변수 없음, 구분선·셀렉트 밑줄 */
+
+  /* 타이포그래피: 시안 스타일 이름 그대로. text-title1 하나로 크기·행간·굵기가 함께 들어간다 */
+  --text-title1: 24px; /* Title1 */
+  --text-title1--line-height: 24px;
+  --text-title1--font-weight: 700;
+  --text-title2: 22px; /* Title2 */
+  --text-title2--line-height: 24px;
+  --text-title2--font-weight: 700;
+  --text-title3: 18px; /* Title3 */
+  --text-title3--line-height: 18px;
+  --text-title3--font-weight: 700;
+  --text-body1: 20px; /* Body1 */
+  --text-body1--line-height: 20px;
+  --text-body1--font-weight: 500;
+  --text-body2: 14px; /* Body2 */
+  --text-body2--line-height: 14px;
+  --text-body2--font-weight: 500;
+  --text-body2-bold: 14px; /* Body2 Bold */
+  --text-body2-bold--line-height: 14px;
+  --text-body2-bold--font-weight: 700;
+  --text-caption: 16px; /* Caption */
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 500;
+  --text-small: 10px; /* Small */
+  --text-small--line-height: 10px;
+  --text-small--font-weight: 500;
+
+  /* 본문 최대 폭: max-w-content */
+  --container-content: 960px;
+
+  /* 팝업 그림자: 시안에서 정확한 값을 읽지 못해 비슷하게 맞춘 값 */
+  --shadow-popup: 0 4px 14px rgb(0 0 0 / 0.15);
+
+  /* 모서리는 Tailwind 기본값이 시안과 같아 그대로 쓴다:
+     rounded-sm 4px, rounded-lg 8px, rounded-3xl 24px, rounded-full 알약 */
+}
+
+@layer base {
+  body {
+    background-color: var(--color-white);
+    color: var(--color-text-primary);
+  }
+}
