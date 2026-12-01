@@ -6,21 +6,13 @@ import { useSearchConditions } from './useSearchConditions'
 
 export default function SearchForm() {
   const [{ q, target }, setConditions] = useSearchConditions()
+  // 처음 만들어질 때만 URL 값으로 채운다(URL이 바뀌면 SearchPage가 key로 폼을 새로 만든다).
   // 상세 검색(target 있음)의 검색어는 전체 검색 입력창에 보여 주지 않는다.
-  const urlInput = target ? '' : q
-  const [input, setInput] = useState(urlInput)
+  const [input, setInput] = useState(target ? '' : q)
   const [isRecentOpen, setIsRecentOpen] = useState(false)
   const keywords = useRecentSearchStore((state) => state.keywords)
   const addKeyword = useRecentSearchStore((state) => state.add)
   const removeKeyword = useRecentSearchStore((state) => state.remove)
-
-  // 검색 실행·뒤로가기로 URL이 바뀌면 입력창을 URL 값으로 다시 맞춘다.
-  // 직전 URL 값과 비교해 렌더 중에 고치는 React 공식 패턴이다(effect보다 한 번 덜 그린다).
-  const [prevUrlInput, setPrevUrlInput] = useState(urlInput)
-  if (urlInput !== prevUrlInput) {
-    setPrevUrlInput(urlInput)
-    setInput(urlInput)
-  }
 
   function search(keyword: string) {
     const query = keyword.trim()

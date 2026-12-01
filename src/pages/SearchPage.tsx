@@ -65,7 +65,8 @@ export default function SearchPage() {
     <>
       <h2 className="text-title2 text-text-title">도서 검색</h2>
       <div className="mt-7">
-        <SearchForm />
+        {/* URL의 검색어가 바뀌면(검색, 뒤로가기, 새로고침) 폼을 새로 만들어 입력창을 URL 값으로 맞춘다 */}
+        <SearchForm key={target ? '' : q} />
       </div>
       {/* 검색 중에는 "총 0건"이 잠깐 보이지 않게 숨긴다. invisible은 자리를 남겨 레이아웃이 흔들리지 않는다. */}
       <div className={`mt-6 ${q !== '' && isPending ? 'invisible' : ''}`}>
