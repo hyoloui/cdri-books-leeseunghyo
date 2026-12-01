@@ -1,21 +1,23 @@
 // 상세 검색 팝업: 검색 조건 셀렉트, 밑줄 입력창, 검색하기 버튼, 닫기 X.
 // 상세검색 버튼을 감싼 relative 요소를 기준으로 버튼 바로 아래 가운데에 뜬다.
 import { useId } from 'react'
+import type { SearchTarget } from '../../api/books'
 import chevronIcon from '../../assets/icon-chevron.svg'
 import closeGrayIcon from '../../assets/icon-close-gray.svg'
 import { buttonStyles } from '../../components/buttonStyles'
 
-type Target = 'title' | 'person' | 'publisher'
+// 상세 검색에서 고를 수 있는 조건. API의 target 중 isbn만 화면에 없다.
+export type DetailSearchTarget = Exclude<SearchTarget, 'isbn'>
 
-const targetOptions: { value: Target; label: string }[] = [
+const targetOptions: { value: DetailSearchTarget; label: string }[] = [
   { value: 'title', label: '제목' },
   { value: 'person', label: '저자명' },
   { value: 'publisher', label: '출판사' },
 ]
 
 type Props = {
-  target: Target
-  onTargetChange: (target: Target) => void
+  target: DetailSearchTarget
+  onTargetChange: (target: DetailSearchTarget) => void
   query: string
   onQueryChange: (query: string) => void
   onSubmit: () => void
@@ -62,7 +64,7 @@ export default function DetailSearchPopup({
             <select
               id={`${id}-target`}
               value={target}
-              onChange={(e) => onTargetChange(e.target.value as Target)}
+              onChange={(e) => onTargetChange(e.target.value as DetailSearchTarget)}
               className="h-9 w-25 appearance-none border-b border-divider bg-white pl-2 text-body2-bold"
             >
               {targetOptions.map((option) => (

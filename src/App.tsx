@@ -34,7 +34,29 @@ const regularBook: Book = {
   contents: '아들러 심리학을 철학자와 청년의 대화 형식으로 풀어낸 책.',
 }
 
+// 말줄임 확인용: 긴 제목(g·y 같은 아래로 내려가는 글자 포함)과 저자 여러 명
+const longTitleBook: Book = {
+  id: 'fake-3',
+  title: 'Clean Agile Typography 디자인 시스템으로 배우는 프런트엔드 개발의 기본기와 실전 패턴',
+  authors: ['로버트 C. 마틴', '제임스 그레닝', '켄트 벡', '마틴 파울러'],
+  publisher: '인사이트',
+  price: 32000,
+  salePrice: 28800,
+  thumbnail: '',
+  url: 'https://search.daum.net/search?w=bookpage',
+  contents: '긴 제목과 여러 저자의 말줄임을 확인하기 위한 가짜 도서.',
+}
+
 const noop = () => {}
+const recentKeywords = ['노르웨이 숲', '무라카미 하루키']
+const searchBoxHandlers = {
+  onChange: noop,
+  onSubmit: noop,
+  onFocus: noop,
+  onBlur: noop,
+  onSelectKeyword: noop,
+  onDeleteRecent: noop,
+}
 const sectionTitle = 'mb-4 text-body2 text-ui-gray'
 
 export default function App() {
@@ -49,10 +71,9 @@ export default function App() {
           <div className="flex items-start gap-4">
             <SearchBox
               value=""
-              onChange={noop}
-              onSubmit={noop}
-              recentKeywords={[]}
-              onDeleteRecent={noop}
+              isRecentOpen={false}
+              recentKeywords={recentKeywords}
+              {...searchBoxHandlers}
             />
             <button type="button" className={`${buttonStyles.outlineSmall} mt-[7px] w-[72px]`}>
               상세검색
@@ -64,10 +85,9 @@ export default function App() {
           <p className={sectionTitle}>검색창 - 최근 검색어 펼침</p>
           <SearchBox
             value=""
-            onChange={noop}
-            onSubmit={noop}
-            recentKeywords={['노르웨이 숲', '무라카미 하루키']}
-            onDeleteRecent={noop}
+            isRecentOpen
+            recentKeywords={recentKeywords}
+            {...searchBoxHandlers}
           />
         </section>
 
@@ -76,10 +96,9 @@ export default function App() {
           <div className="flex items-start gap-4">
             <SearchBox
               value=""
-              onChange={noop}
-              onSubmit={noop}
-              recentKeywords={[]}
-              onDeleteRecent={noop}
+              isRecentOpen={false}
+              recentKeywords={recentKeywords}
+              {...searchBoxHandlers}
             />
             <div className="relative mt-[7px]">
               <button type="button" className={`${buttonStyles.outlineSmall} w-[72px]`}>
@@ -104,7 +123,9 @@ export default function App() {
         </section>
 
         <section>
-          <p className={sectionTitle}>도서 항목 - 접힘(할인 없음, 찜 안 함) / 접힘(할인 있음, 찜함)</p>
+          <p className={sectionTitle}>
+            도서 항목 - 접힘(할인 없음, 찜 안 함) / 접힘(할인 있음, 찜함) / 접힘(긴 제목, 저자 여러 명)
+          </p>
           <BookItem
             book={regularBook}
             isExpanded={false}
@@ -116,6 +137,13 @@ export default function App() {
             book={discountedBook}
             isExpanded={false}
             isWished
+            onToggleExpand={noop}
+            onToggleWish={noop}
+          />
+          <BookItem
+            book={longTitleBook}
+            isExpanded={false}
+            isWished={false}
             onToggleExpand={noop}
             onToggleWish={noop}
           />
