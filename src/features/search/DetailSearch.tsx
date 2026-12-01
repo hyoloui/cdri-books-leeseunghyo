@@ -44,6 +44,10 @@ export default function DetailSearch({ onSearch }: Props) {
       onKeyDown={(e) => {
         if (e.key === 'Escape' && isOpen) closeAndFocusButton()
       }}
+      // Tab 등으로 포커스가 밖의 요소로 옮겨 가면 닫는다. 빈 곳 클릭·창 전환은 relatedTarget이 없어 아래 effect가 맡는다.
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setIsOpen(false)
+      }}
       className="relative"
     >
       <button
