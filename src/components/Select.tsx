@@ -41,7 +41,8 @@ export default function Select<T extends string>({ label, options, value, onChan
     }
     if (e.key === 'ArrowDown') {
       e.preventDefault()
-      setActiveIndex((index) => Math.min(index + 1, choices.length - 1))
+      // 고를 옵션이 없으면 choices.length - 1이 -1이 되므로 0 아래로 내려가지 않게 한다.
+      setActiveIndex((index) => Math.max(0, Math.min(index + 1, choices.length - 1)))
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
       setActiveIndex((index) => Math.max(index - 1, 0))
