@@ -32,7 +32,7 @@ export default function BookItem({
       onClick={onToggleWish}
       aria-label={`${book.title} 찜하기`}
       aria-pressed={isWished}
-      className={`absolute flex size-6 items-center justify-center ${isExpanded ? 'top-0 right-0' : '-top-1 -right-1'}`}
+      className={`absolute flex size-6 items-center justify-center ${buttonStyles.icon} ${isExpanded ? 'top-0 right-0' : '-top-1 -right-1'}`}
     >
       <img
         src={isWished ? likeFillIcon : likeLineIcon}

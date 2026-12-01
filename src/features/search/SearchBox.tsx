@@ -2,6 +2,7 @@
 import { useId, useRef } from 'react'
 import closeIcon from '../../assets/icon-close.svg'
 import searchIcon from '../../assets/icon-search.svg'
+import { buttonStyles } from '../../components/buttonStyles'
 
 type Props = {
   value: string
@@ -38,7 +39,8 @@ export default function SearchBox({
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) onBlur()
       }}
-      className={`w-120 bg-light-gray ${isOpen ? 'rounded-3xl' : 'rounded-full'}`}
+      // 포커스 링은 입력창이 아니라 이 상자에 준다(outline은 모서리 모양을 따라 알약·패널 모양 그대로 그려진다).
+      className={`w-120 bg-light-gray focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary ${isOpen ? 'rounded-3xl' : 'rounded-full'}`}
     >
       <form
         onSubmit={(e) => {
@@ -57,7 +59,7 @@ export default function SearchBox({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="검색어를 입력하세요"
-          className="h-full flex-1 bg-transparent pr-5 text-caption text-black placeholder:text-text-subtitle"
+          className="h-full flex-1 bg-transparent pr-5 text-caption text-black outline-none placeholder:text-text-subtitle"
         />
       </form>
 
@@ -73,7 +75,7 @@ export default function SearchBox({
               <button
                 type="button"
                 onClick={() => onSelectKeyword(keyword)}
-                className="text-caption text-text-subtitle"
+                className="text-caption text-text-subtitle transition-colors hover:text-text-primary"
               >
                 {keyword}
               </button>
@@ -85,6 +87,7 @@ export default function SearchBox({
                   onDeleteRecent(keyword)
                 }}
                 aria-label={`${keyword} 삭제`}
+                className={buttonStyles.icon}
               >
                 <img src={closeIcon} alt="" width={24} height={24} />
               </button>

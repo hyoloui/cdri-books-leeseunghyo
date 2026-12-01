@@ -44,7 +44,7 @@ export default function DetailSearchPopup({
         type="button"
         onClick={onClose}
         aria-label="상세 검색 닫기"
-        className="absolute top-2 right-2"
+        className={`absolute top-2 right-2 ${buttonStyles.icon}`}
       >
         <img src={closeGrayIcon} alt="" width={20} height={20} />
       </button>
@@ -65,7 +65,8 @@ export default function DetailSearchPopup({
               id={`${id}-target`}
               value={target}
               onChange={(e) => onTargetChange(e.target.value as DetailSearchTarget)}
-              className="h-9 w-25 appearance-none border-b border-divider bg-white pl-2 text-body2-bold"
+              // 밑줄 모양에 맞춰 포커스는 사각 링 대신 밑줄을 파랗고 두껍게 한다(높이 고정이라 크기는 그대로).
+              className="h-9 w-25 appearance-none border-b border-divider bg-white pl-2 text-body2-bold outline-none transition-colors hover:border-ui-gray focus:border-b-2 focus:border-primary"
             >
               {targetOptions.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -88,7 +89,7 @@ export default function DetailSearchPopup({
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder="검색어 입력"
-            className="h-9 w-52 border-b border-primary pl-2 text-body2 placeholder:text-text-subtitle"
+            className="h-9 w-52 border-b border-primary pl-2 text-body2 outline-none placeholder:text-text-subtitle focus:border-b-2"
           />
         </div>
 

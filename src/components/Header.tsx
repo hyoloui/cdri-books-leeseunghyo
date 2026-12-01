@@ -22,8 +22,9 @@ export default function Header({ searchHref }: Props) {
           <NavLink
             key={tab.label}
             to={tab.to}
+            // 비활성 탭에 마우스를 올리면 회색 밑줄로 갈 곳을 미리 보여 준다.
             className={({ isActive }) =>
-              `border-b pb-2 text-body1 ${isActive ? 'border-primary' : 'border-transparent'}`
+              `border-b pb-2 text-body1 transition-colors ${isActive ? 'border-primary' : 'border-transparent hover:border-ui-gray'}`
             }
           >
             {tab.label}
