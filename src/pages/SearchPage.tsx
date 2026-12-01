@@ -3,6 +3,7 @@ import BookItem from '../components/BookItem'
 import EmptyState from '../components/EmptyState'
 import ResultCount from '../components/ResultCount'
 import { useLastSearchStore } from '../features/search/lastSearchStore'
+import { cn } from '../lib/cn'
 import SearchForm from '../features/search/SearchForm'
 import { useBookSearch } from '../features/search/useBookSearch'
 import {
@@ -76,7 +77,7 @@ export default function SearchPage() {
         <SearchForm key={target ? '' : q} />
       </div>
       {/* 검색 중 "총 0건"이 비치지 않게 숨기되, invisible로 자리는 남겨 레이아웃이 흔들리지 않게 한다. */}
-      <div className={`mt-6 ${q !== '' && isPending ? 'invisible' : ''}`}>
+      <div className={cn('mt-6', q !== '' && isPending && 'invisible')}>
         <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} />
       </div>
       {content}

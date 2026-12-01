@@ -4,6 +4,7 @@ import type { SearchTarget } from '../../api/books'
 import chevronIcon from '../../assets/icon-chevron.svg'
 import closeGrayIcon from '../../assets/icon-close-gray.svg'
 import { buttonStyles } from '../../components/buttonStyles'
+import { cn } from '../../lib/cn'
 
 export type DetailSearchTarget = Exclude<SearchTarget, 'isbn'>
 
@@ -42,7 +43,7 @@ export default function DetailSearchPopup({
         type="button"
         onClick={onClose}
         aria-label="상세 검색 닫기"
-        className={`absolute top-2 right-2 ${buttonStyles.icon}`}
+        className={cn('absolute top-2 right-2', buttonStyles.icon)}
       >
         <img src={closeGrayIcon} alt="" width={20} height={20} />
       </button>
@@ -90,7 +91,7 @@ export default function DetailSearchPopup({
           />
         </div>
 
-        <button type="submit" className={`${buttonStyles.primarySmall} mt-4 w-full`}>
+        <button type="submit" className={cn(buttonStyles.primarySmall, 'mt-4 w-full')}>
           검색하기
         </button>
       </form>

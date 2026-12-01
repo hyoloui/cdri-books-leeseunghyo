@@ -3,6 +3,7 @@ import chevronIcon from '../assets/icon-chevron.svg'
 import likeFillIcon from '../assets/icon-like-fill.svg'
 import likeLineIcon from '../assets/icon-like-line.svg'
 import { displayPrice, formatPrice, hasDiscount } from './bookPrice'
+import { cn } from '../lib/cn'
 import { buttonStyles } from './buttonStyles'
 
 type Props = {
@@ -30,7 +31,11 @@ export default function BookItem({
       onClick={onToggleWish}
       aria-label={`${book.title} 찜하기`}
       aria-pressed={isWished}
-      className={`absolute flex size-6 items-center justify-center ${buttonStyles.icon} ${isExpanded ? 'top-0 right-0' : '-top-1 -right-1'}`}
+      className={cn(
+        'absolute flex size-6 items-center justify-center',
+        buttonStyles.icon,
+        isExpanded ? 'top-0 right-0' : '-top-1 -right-1',
+      )}
     >
       <img
         src={isWished ? likeFillIcon : likeLineIcon}
@@ -45,7 +50,7 @@ export default function BookItem({
       onClick={onToggleExpand}
       aria-label={`${book.title} 상세보기`}
       aria-expanded={isExpanded}
-      className={`${buttonStyles.secondaryLarge} w-[115px]`}
+      className={cn(buttonStyles.secondaryLarge, 'w-[115px]')}
     >
       상세보기
       <img src={chevronIcon} alt="" className={isExpanded ? 'rotate-180' : ''} />
@@ -81,7 +86,7 @@ export default function BookItem({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${book.title} 구매하기`}
-            className={`${buttonStyles.primaryLarge} w-[115px]`}
+            className={cn(buttonStyles.primaryLarge, 'w-[115px]')}
           >
             구매하기
           </a>
@@ -118,7 +123,7 @@ export default function BookItem({
         <dl className="mt-auto flex flex-col items-end gap-2">
           <div className="flex items-center gap-2">
             <dt className="text-small text-text-subtitle">원가</dt>
-            <dd className={`text-title3 font-medium ${discounted ? 'line-through' : ''}`}>
+            <dd className={cn('text-title3 font-medium', discounted && 'line-through')}>
               {/* 할인이 아니면 가격 줄이 하나뿐이라 접힌 모습과 같은 가격을 보여 준다. */}
               {formatPrice(discounted ? book.price : displayPrice(book))}
             </dd>
@@ -135,7 +140,7 @@ export default function BookItem({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${book.title} 구매하기`}
-          className={`${buttonStyles.primaryLarge} mt-7 w-60`}
+          className={cn(buttonStyles.primaryLarge, 'mt-7 w-60')}
         >
           구매하기
         </a>
