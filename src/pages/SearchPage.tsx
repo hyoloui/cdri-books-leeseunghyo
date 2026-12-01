@@ -14,7 +14,7 @@ const noop = () => {}
 
 export default function SearchPage() {
   const [{ q, target }] = useSearchConditions()
-  const { data, isPending, isError, error } = useBookSearch(q, target)
+  const { data, isPending, isError, error, fetchStatus } = useBookSearch(q, target)
   const setLastSearch = useLastSearchStore((state) => state.setSearch)
 
   // nuqs가 주소를 조금 늦게 쓰므로 window.location 대신 조건으로 쿼리스트링을 만든다.
@@ -32,11 +32,21 @@ export default function SearchPage() {
   if (q === '') {
     // 시안에서 검색 전 화면과 결과 없음 화면이 같다.
     content = emptyState
+  } else if (isPending && fetchStatus === 'paused') {
+    // 오프라인이면 React Query가 요청을 멈추고 기다리므로 로딩 문구가 끝나지 않는다.
+    content = (
+      <p className="mt-11 text-center text-caption text-text-secondary">
+        인터넷에 연결되어 있지 않습니다.
+      </p>
+    )
   } else if (isPending) {
     content = <p className="mt-11 text-center text-caption text-text-secondary">검색 중입니다.</p>
   } else if (isError) {
     content = (
-      <p className="mt-11 text-center text-caption text-text-secondary">{error.message}</p>
+      <p className="mt-11 text-center text-caption text-text-secondary">
+        {/* fetch 자체가 실패하면 브라우저의 영문 메시지(TypeError)가 오므로 우리 문구로 바꾼다. */}
+        {error instanceof TypeError ? '네트워크 오류로 검색하지 못했습니다.' : error.message}
+      </p>
     )
   } else if (data.books.length === 0) {
     content = emptyState
