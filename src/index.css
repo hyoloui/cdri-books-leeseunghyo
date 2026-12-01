@@ -59,4 +59,21 @@
     background-color: var(--color-white);
     color: var(--color-text-primary);
   }
+
+  /* Tailwind v4는 버튼 커서를 기본(화살표)으로 두므로, 누를 수 있는 요소에 한곳에서 손가락 커서를 준다.
+     링크(a)는 브라우저 기본이 이미 손가락이다. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  /* 키보드로 이동했을 때만 보이는 포커스 링. 모든 요소가 같은 모양이고, outline이라 크기가 변하지 않는다. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }
