@@ -1,9 +1,9 @@
 // 상세검색 버튼을 감싼 relative 요소를 기준으로 버튼 아래에 뜬다.
 import { useId } from 'react'
 import type { SearchTarget } from '../../api/books'
-import chevronIcon from '../../assets/icon-chevron.svg'
 import closeGrayIcon from '../../assets/icon-close-gray.svg'
 import { buttonStyles } from '../../components/buttonStyles'
+import Select from '../../components/Select'
 import { cn } from '../../lib/cn'
 
 export type DetailSearchTarget = Exclude<SearchTarget, 'isbn'>
@@ -55,28 +55,8 @@ export default function DetailSearchPopup({
         }}
       >
         <div className="flex gap-1">
-          <label htmlFor={`${id}-target`} className="sr-only">
-            검색 조건
-          </label>
-          <div className="relative">
-            <select
-              id={`${id}-target`}
-              value={target}
-              onChange={(e) => onTargetChange(e.target.value as DetailSearchTarget)}
-              // 밑줄 모양 입력이라 포커스도 사각 링 대신 밑줄로 보여 준다.
-              className="h-9 w-25 appearance-none border-b border-divider bg-white pl-2 text-body2-bold outline-none transition-colors hover:border-ui-gray focus:border-b-2 focus:border-primary"
-            >
-              {targetOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-            <img
-              src={chevronIcon}
-              alt=""
-              className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2"
-            />
+          <div className="w-25">
+            <Select label="검색 조건" options={targetOptions} value={target} onChange={onTargetChange} />
           </div>
 
           <label htmlFor={`${id}-query`} className="sr-only">
@@ -87,6 +67,9 @@ export default function DetailSearchPopup({
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder="검색어 입력"
+            // 팝업을 열자마자 바로 입력할 수 있게 한다.
+            autoFocus
+            // 밑줄 모양 입력이라 포커스도 사각 링 대신 밑줄로 보여 준다.
             className="h-9 w-52 border-b border-primary pl-2 text-body2 outline-none placeholder:text-text-subtitle focus:border-b-2"
           />
         </div>
