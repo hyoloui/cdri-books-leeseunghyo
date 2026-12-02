@@ -103,7 +103,10 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 .route { font-family: ui-monospace, monospace; font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; color: var(--ink-2); }
 .screen-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 28px; align-items: start; }
 .mock { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); padding: 20px; font-size: 12px; color: var(--ink-2); overflow: hidden; }
-.points-wrap { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+/* 스크롤 영역 안쪽에 여유를 둬 오버레이 스크롤바가 카드 테두리·건수에 겹치지 않고 활성 카드 그림자(3px)도 잘리지 않게 한다.
+   음수 마진으로 같은 만큼 바깥으로 넓혀 카드의 왼쪽·위 위치는 목업과 그대로 맞춘다. */
+.points-wrap { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; padding: 4px 14px 4px 4px; margin: -4px -14px 0 -4px; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.point { scroll-margin: 4px; }
 .points-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
 .points-head span { color: var(--accent); }
 .points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
