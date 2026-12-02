@@ -65,23 +65,32 @@ export default function BookItem({ book, isWished, onToggleWish }: Props) {
       <img src={chevronIcon} alt="" className={isExpanded ? 'rotate-180' : ''} />
     </button>
   )
-  // 주소가 빈 책은 href=""가 지금 화면을 새 탭으로 열므로 링크를 끄고 비활성으로 보여 준다.
-  const buyLink = (className: string) => (
-    <a
-      href={book.url || undefined}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${book.title} 구매하기`}
-      aria-disabled={!book.url}
-      className={cn(
-        buttonStyles.primaryLarge,
-        'aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
-        className,
-      )}
-    >
-      구매하기
-    </a>
-  )
+  // 주소가 빈 책은 href=""가 지금 화면을 새 탭으로 열므로, 링크 대신 같은 모양의 비활성 버튼을 둔다.
+  const buyLink = (className: string) =>
+    book.url ? (
+      <a
+        href={book.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${book.title} 구매하기`}
+        className={cn(buttonStyles.primaryLarge, className)}
+      >
+        구매하기
+      </a>
+    ) : (
+      <button
+        type="button"
+        disabled
+        aria-label={`${book.title} 구매하기`}
+        className={cn(
+          buttonStyles.primaryLarge,
+          'opacity-50 hover:bg-primary active:brightness-100',
+          className,
+        )}
+      >
+        구매하기
+      </button>
+    )
 
   if (!isExpanded) {
     return (
