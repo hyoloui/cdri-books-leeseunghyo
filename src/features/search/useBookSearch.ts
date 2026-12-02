@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { searchBooks } from '../../api/books'
+import { searchBooks } from '@/api/books'
 import type { DetailSearchTarget } from './DetailSearchPopup'
 
 export function useBookSearch(query: string, target: DetailSearchTarget | null) {

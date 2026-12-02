@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { rehydrateOnOtherTabChange, safeLocalStorage } from '../../lib/persist'
+import { rehydrateOnOtherTabChange, safeLocalStorage } from '@/lib/persist'
 import { addKeyword, removeKeyword, toKeywords } from './recentKeywords'
 
 type RecentSearchState = {

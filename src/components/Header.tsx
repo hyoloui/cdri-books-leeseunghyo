@@ -1,4 +1,5 @@
 import { NavLink, useLocation } from 'react-router'
+import { cn } from '@/lib/cn'
 
 type Props = {
   searchHref: string
@@ -23,7 +24,10 @@ export default function Header({ searchHref }: Props) {
             to={tab.to}
             replace={tab.replace}
             className={({ isActive }) =>
-              `border-b pb-2 text-body1 transition-colors ${isActive ? 'border-primary' : 'border-transparent hover:border-ui-gray'}`
+              cn(
+                'border-b pb-2 text-body1 transition-colors',
+                isActive ? 'border-primary' : 'border-transparent hover:border-ui-gray',
+              )
             }
           >
             {tab.label}

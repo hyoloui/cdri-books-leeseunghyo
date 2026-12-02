@@ -1,14 +1,15 @@
 import { useEffect } from 'react'
-import BookItem from '../components/BookItem'
-import EmptyState from '../components/EmptyState'
-import ResultCount from '../components/ResultCount'
-import { useLastSearchStore } from '../features/search/lastSearchStore'
-import SearchForm from '../features/search/SearchForm'
-import { useBookSearch } from '../features/search/useBookSearch'
+import BookItem from '@/components/BookItem'
+import EmptyState from '@/components/EmptyState'
+import ResultCount from '@/components/ResultCount'
+import { useLastSearchStore } from '@/features/search/lastSearchStore'
+import { cn } from '@/lib/cn'
+import SearchForm from '@/features/search/SearchForm'
+import { useBookSearch } from '@/features/search/useBookSearch'
 import {
   serializeSearchConditions,
   useSearchConditions,
-} from '../features/search/useSearchConditions'
+} from '@/features/search/useSearchConditions'
 
 const noop = () => {}
 
@@ -72,11 +73,11 @@ export default function SearchPage() {
     <>
       <h2 className="text-title2 text-text-title">도서 검색</h2>
       <div className="mt-7">
-        {/* URL의 검색어가 바뀌면(검색, 뒤로가기, 새로고침) 폼을 새로 만들어 입력창을 URL 값으로 맞춘다. */}
-        <SearchForm key={target ? '' : q} />
+        {/* URL의 검색 조건(q와 target)이 바뀌면 폼을 새로 만들어 입력창을 URL 값으로 맞춘다. */}
+        <SearchForm key={serializeSearchConditions({ q, target })} />
       </div>
       {/* 검색 중 "총 0건"이 비치지 않게 숨기되, invisible로 자리는 남겨 레이아웃이 흔들리지 않게 한다. */}
-      <div className={`mt-6 ${q !== '' && isPending ? 'invisible' : ''}`}>
+      <div className={cn('mt-6', q !== '' && isPending && 'invisible')}>
         <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} />
       </div>
       {content}
