@@ -72,7 +72,8 @@ export default function SearchPage() {
   } else {
     content = (
       <>
-        <ul className="mt-11">
+        {/* Shift+Tab으로 위쪽 항목에 포커스가 갈 때 고정된 검색 영역(190px) 밑에 숨지 않게 한다. */}
+        <ul className="mt-11 **:scroll-mt-47.5">
           {data.books.map((book) => (
             <li key={book.id}>
               <BookItem
@@ -122,14 +123,18 @@ export default function SearchPage() {
 
   return (
     <>
-      <h2 className="text-title2 text-text-title">도서 검색</h2>
-      <div className="mt-7">
-        {/* URL의 검색 조건(q와 target)이 바뀌면 폼을 새로 만들어 입력창을 URL 값으로 맞춘다. */}
-        <SearchForm key={serializeSearchConditions({ q, target })} />
-      </div>
-      {/* 검색 중 "총 0건"이 비치지 않게 숨기되, invisible로 자리는 남겨 레이아웃이 흔들리지 않게 한다. */}
-      <div className={cn('mt-6', q !== '' && isPending && 'invisible')}>
-        <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} />
+      {/* 화면 끝에 붙었을 때 숨 쉴 여백(py-6)을 두되, 같은 크기의 음수 마진으로 상쇄해 스크롤 전 위치는 시안 그대로 둔다. */}
+      {/* 목록의 하트 버튼처럼 position이 있는 요소가 위로 올라오지 않게 z-10을 준다. */}
+      <div className="sticky top-0 z-10 -my-6 bg-white py-6">
+        <h2 className="text-title2 text-text-title">도서 검색</h2>
+        <div className="mt-7">
+          {/* URL의 검색 조건(q와 target)이 바뀌면 폼을 새로 만들어 입력창을 URL 값으로 맞춘다. */}
+          <SearchForm key={serializeSearchConditions({ q, target })} />
+        </div>
+        {/* 검색 중 "총 0건"이 비치지 않게 숨기되, invisible로 자리는 남겨 레이아웃이 흔들리지 않게 한다. */}
+        <div className={cn('mt-6', q !== '' && isPending && 'invisible')}>
+          <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} />
+        </div>
       </div>
       {content}
     </>
