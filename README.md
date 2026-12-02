@@ -54,7 +54,7 @@ npm run preview   # 빌드 결과 미리 보기 (vite preview)
 - 도서 검색: `http://localhost:5173/page-guide/search.html`
 - 내가 찜한 책: `http://localhost:5173/page-guide/wishlist.html`
 
-가이드는 `public/page-guide/`의 정적 HTML이라 앱과 따로 열리고, 앱 화면에는 가이드로 가는 버튼이 없습니다.
+가이드는 `public/page-guide/`의 정적 HTML이라 앱과 따로 열리고, 앱 화면에는 가이드로 가는 버튼이 없습니다(디자인 시안 준수). 개발 서버에서만 열리고, 배포 빌드에서는 `vite.config.ts`의 플러그인이 `dist/page-guide`를 지워 배포된 사이트에서는 접근할 수 없습니다.
 
 ## 3. 폴더 구조 및 주요 코드
 
