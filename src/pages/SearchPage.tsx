@@ -72,8 +72,8 @@ export default function SearchPage() {
   } else {
     content = (
       <>
-        {/* Shift+Tab으로 위쪽 항목에 포커스가 갈 때 고정된 검색 영역(190px) 밑에 숨지 않게 한다. 포커스 링(4px)과 여유 6px을 더해 200px이다. */}
-        <ul className="mt-11 **:scroll-mt-50">
+        {/* Shift+Tab으로 위쪽 항목에 포커스가 갈 때 고정된 검색 영역(붙었을 때 122px) 밑에 숨지 않게 한다. 포커스 링(4px)과 여유 6px을 더해 132px이다. */}
+        <ul className="mt-11 **:scroll-mt-33">
           {data.books.map((book) => (
             <li key={book.id}>
               <BookItem
@@ -123,10 +123,11 @@ export default function SearchPage() {
 
   return (
     <>
-      {/* 화면 끝에 붙었을 때 숨 쉴 여백(py-6)을 두되, 같은 크기의 음수 마진으로 상쇄해 스크롤 전 위치는 시안 그대로 둔다. */}
+      {/* 안쪽 여백(pt-6, pb-4)은 같은 크기의 음수 마진으로 상쇄해 스크롤 전 위치는 시안 그대로 둔다. */}
+      {/* top을 음수로 줘 제목까지 화면 밖으로 올라간 뒤에 붙는다. 붙었을 때는 검색 줄 위에 16px만 남아 높이가 190px에서 122px로 준다. */}
       {/* 목록의 하트 버튼처럼 position이 있는 요소가 위로 올라오지 않게 z-10을 준다. */}
       {/* 뒤로 지나가는 목록이 은은하게 비치게 하되, 블러를 못 쓰는 브라우저에서도 글자가 읽히도록 흰색을 80%로 둔다. */}
-      <div className="sticky top-0 z-10 -my-6 bg-white/80 py-6 backdrop-blur-md">
+      <div className="sticky -top-15 z-10 -mt-6 -mb-4 bg-white/80 pt-6 pb-4 backdrop-blur-md">
         <h2 className="text-title2 text-text-title">도서 검색</h2>
         <div className="mt-7">
           {/* URL의 검색 조건(q와 target)이 바뀌면 폼을 새로 만들어 입력창을 URL 값으로 맞춘다. */}
