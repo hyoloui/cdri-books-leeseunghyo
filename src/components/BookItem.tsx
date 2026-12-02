@@ -140,7 +140,8 @@ export default function BookItem({ book, isWished, onToggleWish }: Props) {
 
       <div className="ml-8 min-w-0 flex-1 pt-5">
         <div className="flex items-center gap-4">
-          <h3 className="text-title3">{book.title}</h3>
+          {/* 긴 제목이 두 줄이 되면 행간 18px은 줄이 붙어 보여 24px로 넓히고, 늘어난 6px은 음수 마진으로 상쇄해 한 줄일 때의 배치는 그대로 둔다. */}
+          <h3 className="-my-[3px] text-title3 leading-6">{book.title}</h3>
           <p className="shrink-0 text-body2 text-text-subtitle">{authors}</p>
         </div>
         <h4 className="mt-[26px] text-body2-bold">책 소개</h4>
