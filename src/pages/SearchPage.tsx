@@ -126,8 +126,8 @@ export default function SearchPage() {
       {/* 안쪽 여백(pt-6, pb-4)은 같은 크기의 음수 마진으로 상쇄해 스크롤 전 위치는 시안 그대로 둔다. */}
       {/* top을 음수로 줘 제목까지 화면 밖으로 올라간 뒤에 붙는다. 붙었을 때는 검색 줄 위에 16px만 남아 높이가 190px에서 122px로 준다. */}
       {/* 목록의 하트 버튼처럼 position이 있는 요소가 위로 올라오지 않게 z-10을 준다. */}
-      {/* 뒤로 지나가는 목록이 비치도록 흰색을 50%로 두고, 건수 글자와 겹쳐도 읽히게 블러(12px)로 뒤 글자의 형태를 뭉갠다. */}
-      <div className="sticky -top-15 z-10 -mt-6 -mb-4 bg-white/50 pt-6 pb-4 backdrop-blur-md">
+      {/* 뒤로 지나가는 목록이 비치도록 흰색을 50%로 두고, 건수 글자와 겹쳐도 읽히게 블러(6px)로 뒤 글자의 형태를 뭉갠다. */}
+      <div className="sticky -top-15 z-10 -mt-6 -mb-4 bg-white/50 pt-6 pb-4 backdrop-blur-[6px]">
         <h2 className="text-title2 text-text-title">도서 검색</h2>
         <div className="mt-7">
           {/* URL의 검색 조건(q와 target)이 바뀌면 폼을 새로 만들어 입력창을 URL 값으로 맞춘다. */}
