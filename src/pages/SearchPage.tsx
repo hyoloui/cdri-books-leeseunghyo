@@ -89,22 +89,36 @@ export default function SearchPage() {
             </li>
           ))}
         </ul>
-        {isFetchingNextPage ? (
-          <p className="py-6 text-center text-caption text-text-secondary">불러오는 중입니다.</p>
-        ) : (
-          isFetchNextPageError && (
+        {/* 스크린리더는 이미 있던 영역의 내용이 바뀔 때만 읽어 주므로 빈 채로 늘 둔다. */}
+        <div role="status">
+          {isFetchNextPageError ? (
             <div className="flex flex-col items-center gap-3 py-6">
-              <p className="text-caption text-text-secondary">다음 목록을 불러오지 못했습니다.</p>
+              <p className="text-caption text-text-secondary">
+                {isFetchingNextPage ? '불러오는 중입니다.' : '다음 목록을 불러오지 못했습니다.'}
+              </p>
+              {/* disabled로 막거나 버튼을 지우면 키보드 포커스가 body로 빠지므로, 다시 받는 동안에도 두고 클릭만 무시한다. */}
               <button
                 type="button"
-                className={cn(buttonStyles.outlineSmall, 'w-[72px]')}
-                onClick={() => fetchNextPage()}
+                aria-disabled={isFetchingNextPage}
+                className={cn(
+                  buttonStyles.outlineSmall,
+                  'w-[72px] aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+                )}
+                onClick={() => {
+                  if (!isFetchingNextPage) fetchNextPage()
+                }}
               >
                 다시 시도
               </button>
             </div>
-          )
-        )}
+          ) : (
+            isFetchingNextPage && (
+              <p className="py-6 text-center text-caption text-text-secondary">
+                불러오는 중입니다.
+              </p>
+            )
+          )}
+        </div>
         <div ref={sentinelRef} />
       </>
     )
