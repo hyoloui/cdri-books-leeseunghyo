@@ -141,11 +141,10 @@ export default function SearchPage() {
       {/* 안쪽 여백(pt-6, pb-4)은 같은 크기의 음수 마진으로 상쇄해 스크롤 전 위치는 시안 그대로 둔다. */}
       {/* top을 음수로 줘 제목까지 화면 밖으로 올라간 뒤에 붙는다. 붙었을 때는 검색 줄 위에 16px만 남아 높이가 190px에서 122px로 준다. */}
       {/* 목록의 하트 버튼처럼 position이 있는 요소가 위로 올라오지 않게 z-10을 준다. */}
-      {/* 뒤로 지나가는 목록이 비치도록 흰색을 50%로 두고, 건수 글자와 겹쳐도 읽히게 블러(6px)로 뒤 글자의 형태를 뭉갠다. */}
       {/* 영역이 본문 폭만 차지하므로, 그림자가 좌우로 번져 잘린 띠처럼 보이지 않게 음수 spread로 아래쪽에만 떨어뜨린다. */}
       <div
         className={cn(
-          'sticky -top-15 z-10 -mt-6 -mb-4 rounded-b-lg bg-white/50 pt-6 pb-4 backdrop-blur-[6px] transition-shadow',
+          'sticky -top-15 z-10 -mt-6 -mb-4 rounded-b-lg bg-white pt-6 pb-4 transition-shadow',
           isStuck && 'shadow-[0_8px_8px_-8px_rgb(0_0_0/0.15)]',
         )}
       >
