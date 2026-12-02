@@ -23,10 +23,11 @@ export default function SearchForm() {
     if (!query) return false
     // 같은 조건을 다시 검색하면 nuqs가 같은 주소를 또 쌓으므로 replace로 바꾼다.
     const isSameSearch = query === q && nextTarget === target
-    // 스크롤이 아래에 남아 있으면 감시 요소가 바로 보여 새 검색의 2페이지까지 요청된다.
-    // 뒤로·앞으로 가기와 새로고침은 여기를 지나지 않아 브라우저가 되돌린 스크롤 위치가 그대로 남는다.
-    window.scrollTo(0, 0)
-    setConditions({ q: query, target: nextTarget }, { history: isSameSearch ? 'replace' : 'push' })
+    // scroll은 주소를 바꾼 뒤에 맨 위로 올린다. 먼저 올리면 떠나는 기록에 스크롤 0이 남아 뒤로 가기에서 위치가 복원되지 않는다.
+    setConditions(
+      { q: query, target: nextTarget },
+      { history: isSameSearch ? 'replace' : 'push', scroll: true },
+    )
     // 주소가 그대로면 아무 일도 일어나지 않으므로, 오류가 났거나 여러 페이지가 쌓인 결과를 비우고 1페이지부터 다시 받는다.
     if (isSameSearch) queryClient.resetQueries({ queryKey: bookSearchKey(query, nextTarget) })
     return true
