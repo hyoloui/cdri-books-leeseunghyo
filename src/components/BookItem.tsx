@@ -6,6 +6,10 @@ import { displayPrice, formatPrice, hasDiscount } from './bookPrice'
 import { cn } from '@/lib/cn'
 import { buttonStyles } from './buttonStyles'
 
+// 화면 밖 항목은 브라우저가 그리기를 건너뛴다. 그동안의 높이는 접힌 항목 높이(h-25, 100px)로 잡고,
+// auto를 붙여 한 번 그려진 뒤에는 실제 높이(펼친 항목 포함)를 기억하게 한다.
+const skipOffscreen = '[content-visibility:auto] [contain-intrinsic-height:auto_100px]'
+
 type Props = {
   book: Book
   isExpanded: boolean
@@ -59,7 +63,9 @@ export default function BookItem({
 
   if (!isExpanded) {
     return (
-      <article className="flex h-25 items-center border-b border-divider pr-4 pl-12">
+      <article
+        className={cn('flex h-25 items-center border-b border-divider pr-4 pl-12', skipOffscreen)}
+      >
         <div className="relative shrink-0">
           <img
             src={book.thumbnail || undefined}
@@ -97,7 +103,7 @@ export default function BookItem({
   }
 
   return (
-    <article className="flex border-b border-divider pt-6 pr-4 pb-10 pl-[54px]">
+    <article className={cn('flex border-b border-divider pt-6 pr-4 pb-10 pl-[54px]', skipOffscreen)}>
       <div className="relative shrink-0">
         <img
           src={book.thumbnail || undefined}
