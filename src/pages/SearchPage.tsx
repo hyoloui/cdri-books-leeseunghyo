@@ -40,11 +40,6 @@ export default function SearchPage() {
     setLastSearch(serializeSearchConditions({ q, target }))
   }, [q, target, setLastSearch])
 
-  // 스크롤이 아래에 남아 있으면 감시 요소가 바로 보여 새 검색의 2페이지까지 요청된다.
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [q, target])
-
   const emptyState = (
     <div className="mt-30">
       <EmptyState message="검색된 결과가 없습니다." />
