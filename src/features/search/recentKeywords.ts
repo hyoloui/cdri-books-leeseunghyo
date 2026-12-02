@@ -12,5 +12,7 @@ export function removeKeyword(keywords: string[], keyword: string): string[] {
 
 // 손으로 고치거나 깨진 저장값을 그대로 쓰면 화면 전체가 멈추므로, 문자열 배열이 아니면 빈 목록으로 시작한다.
 export function toKeywords(value: unknown): string[] {
-  return Array.isArray(value) && value.every((k) => typeof k === 'string') ? value : []
+  return Array.isArray(value) && value.every((k: unknown): k is string => typeof k === 'string')
+    ? value
+    : []
 }

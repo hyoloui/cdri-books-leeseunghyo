@@ -1,7 +1,7 @@
 import { createParser, createSerializer, parseAsStringLiteral, useQueryStates } from 'nuqs'
 import type { DetailSearchTarget } from './DetailSearchPopup'
 
-const targets: DetailSearchTarget[] = ['title', 'person', 'publisher']
+const targets = ['title', 'person', 'publisher'] as const satisfies readonly DetailSearchTarget[]
 
 // 주소에 공백만 있어도(?q=%20%20) 빈 검색어로 읽히도록 읽는 곳 한 군데에서 trim한다.
 const parseAsTrimmedString = createParser({
