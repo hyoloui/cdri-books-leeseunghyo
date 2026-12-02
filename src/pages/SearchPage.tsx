@@ -7,11 +7,11 @@ import { useLastSearchStore } from '@/features/search/lastSearchStore'
 import { cn } from '@/lib/cn'
 import SearchForm from '@/features/search/SearchForm'
 import { useBookSearch } from '@/features/search/useBookSearch'
-import { useIntersection } from '@/features/search/useIntersection'
 import {
   serializeSearchConditions,
   useSearchConditions,
 } from '@/features/search/useSearchConditions'
+import { useIntersection } from '@/lib/useIntersection'
 
 const noop = () => {}
 
