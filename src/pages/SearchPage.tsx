@@ -72,8 +72,8 @@ export default function SearchPage() {
   } else {
     content = (
       <>
-        {/* Shift+Tab으로 위쪽 항목에 포커스가 갈 때 고정된 검색 영역(190px) 밑에 숨지 않게 한다. */}
-        <ul className="mt-11 **:scroll-mt-47.5">
+        {/* Shift+Tab으로 위쪽 항목에 포커스가 갈 때 고정된 검색 영역(190px) 밑에 숨지 않게 한다. 포커스 링(4px)과 여유 6px을 더해 200px이다. */}
+        <ul className="mt-11 **:scroll-mt-50">
           {data.books.map((book) => (
             <li key={book.id}>
               <BookItem
