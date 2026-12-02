@@ -83,7 +83,7 @@ export default function Select<T extends string>({ label, options, value, onChan
           aria-label={label}
           // 옵션을 누를 때 콤보박스 포커스가 빠지면 blur로 목록이 먼저 닫혀 클릭이 사라진다.
           onMouseDown={(e) => e.preventDefault()}
-          className="absolute top-full left-0 z-10 mt-1.5 w-full border border-divider bg-white shadow-popup"
+          className="absolute top-full left-0 z-10 mt-1.5 w-full bg-white shadow-popup"
         >
           {choices.map((option, index) => (
             <li
