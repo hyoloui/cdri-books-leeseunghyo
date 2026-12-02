@@ -61,6 +61,24 @@ export default function BookItem({
     </button>
   )
 
+  // 주소가 빈 책은 href=""가 지금 화면을 새 탭으로 열므로 링크를 끄고 비활성으로 보여 준다.
+  const buyLink = (className: string) => (
+    <a
+      href={book.url || undefined}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${book.title} 구매하기`}
+      aria-disabled={!book.url}
+      className={cn(
+        buttonStyles.primaryLarge,
+        'aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+        className,
+      )}
+    >
+      구매하기
+    </a>
+  )
+
   if (!isExpanded) {
     return (
       <article
@@ -87,15 +105,7 @@ export default function BookItem({
         </div>
         <p className="text-title3">{formatPrice(displayPrice(book))}</p>
         <div className="ml-[58px] flex gap-2">
-          <a
-            href={book.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${book.title} 구매하기`}
-            className={cn(buttonStyles.primaryLarge, 'w-[115px]')}
-          >
-            구매하기
-          </a>
+          {buyLink('w-[115px]')}
           {detailButton}
         </div>
       </article>
@@ -141,15 +151,7 @@ export default function BookItem({
             </div>
           )}
         </dl>
-        <a
-          href={book.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${book.title} 구매하기`}
-          className={cn(buttonStyles.primaryLarge, 'mt-7 w-60')}
-        >
-          구매하기
-        </a>
+        {buyLink('mt-7 w-60')}
       </div>
     </article>
   )
