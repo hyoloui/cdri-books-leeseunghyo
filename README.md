@@ -31,7 +31,7 @@ npm install
 cp .env.example .env
 ```
 
-`.env`에 카카오 REST API 키를 넣습니다. [Kakao Developers](https://developers.kakao.com)에서 만든 앱의 REST API 키입니다.
+`.env`에 카카오 REST API 키를 넣습니다. 키는 [Kakao Developers](https://developers.kakao.com)에서 만든 앱의 REST API 키입니다.
 
 ```bash
 VITE_KAKAO_REST_API_KEY=<카카오 REST API 키>
@@ -69,19 +69,19 @@ npm run preview   # 빌드 결과 미리 보기 (vite preview)
 - **nuqs**: React Router만 쓰면 쿼리스트링 파싱·검증 함수를 직접 관리해야 해서, 이 일을 맡겼습니다.
 - **Zustand (`persist`)**: 찜과 최근 검색어를 브라우저에 저장하고, selector로 필요한 값만 구독합니다. Context + useReducer로는 찜 하나가 바뀔 때 Context를 쓰는 모든 도서 항목이 다시 그려집니다.
 - **Tailwind CSS v4, @tailwindcss/vite**: 시안의 색상과 글자 크기를 `@theme` 토큰으로 정의해 모든 컴포넌트가 같은 값을 씁니다. `@tailwindcss/vite`는 Tailwind를 Vite 빌드에 연결하는 플러그인입니다.
-- **clsx, tailwind-merge**: 조건에 따라 클래스를 합치고(clsx) 겹치는 Tailwind 클래스는 뒤의 것만 남기려고(tailwind-merge) 넣었고, `cn()`으로 묶어 씁니다.
+- **clsx, tailwind-merge**: 조건에 따라 클래스를 합치고(clsx) 겹치는 Tailwind 클래스는 뒤의 것만 남기려고(tailwind-merge) 넣었습니다. 둘을 묶은 `cn()`은 클래스를 합치거나 바꾸는 곳에서만 씁니다.
 
 린트는 프로젝트를 만들 때 함께 설정된 oxlint를 그대로 썼습니다. 요청이 GET 하나뿐이라 axios 없이 `fetch`를 씁니다.
 
 ## 5. 강조하고 싶은 기능
 
-- **검색 조건을 주소에 반영**: `/?q=한강&target=person`처럼 주소가 조건을 들고 있어 새로고침이나 뒤로가기에도 같은 결과가 나옵니다. 찜 화면에 다녀오면 "도서 검색" 탭이 마지막 검색 주소로 돌아갑니다(`useSearchConditions.ts`, `SearchForm.tsx`).
-- **무한 스크롤**: `useInfiniteQuery`와 `IntersectionObserver`로 10건씩 받습니다. 50페이지에서 `is_end`가 어떻게 오는지 문서에 없어, `is_end`가 true이거나 50페이지에 닿으면 멈춥니다. 같은 책이 다시 오면 id로 중복을 지웁니다(`useBookSearch.ts`, `bookPages.ts`, `lib/useIntersection.ts`).
+- **검색 조건을 주소에 반영**: `/?q=한강&target=person`처럼 주소가 조건을 들고 있어 새로고침이나 뒤로가기에도 같은 결과가 나옵니다. 찜 화면에 다녀오면 헤더의 "도서 검색" 탭이 마지막 검색 주소로 돌아갑니다(`useSearchConditions.ts`, `SearchForm.tsx`, `lastSearchStore.ts`).
+- **무한 스크롤**: `useInfiniteQuery`와 `IntersectionObserver`로 10건씩 받습니다. 카카오 문서의 page 상한은 50이지만 50페이지에서 `is_end`가 어떻게 오는지는 문서에 없어, `is_end`가 true이거나 50페이지에 닿으면 멈춥니다. 같은 책이 다시 오면 id로 중복을 지웁니다(`useBookSearch.ts`, `bookPages.ts`, `lib/useIntersection.ts`).
 - **검색 기록**: 최근 검색어를 8개까지 브라우저에 남기고, 같은 검색어는 맨 앞으로 옮기며, 하나씩 지울 수 있습니다(`recentKeywords.ts`).
 - **찜**: 카카오 API에 찜 저장 기능이 없어 찜한 시점의 책 정보를 Zustand `persist`로 localStorage에 저장합니다. 하트는 자기 책의 찜 여부만 구독하고, 다른 탭의 변경은 `storage` 이벤트로 다시 읽으며, 불러올 때 책 모양이 아니거나 id가 겹치는 항목만 버립니다(`wishlistStore.ts`, `lib/persist.ts`).
 - **검색 영역 상단 고정**: 스크롤하면 검색 줄이 화면 위에 붙고 붙었을 때만 그림자가 생깁니다. Shift+Tab으로 위쪽 항목에 포커스가 가도 고정 영역에 가리지 않습니다(`SearchPage.tsx`).
-- **접근성**: 기본 포커스 링과 커서는 `index.css` 한 곳에서 주고, 모양이 다른 검색창과 셀렉트만 따로 그립니다. 셀렉트는 WAI-ARIA select-only combobox 패턴으로 키보드로 다룰 수 있고, "다시 시도" 버튼은 다시 받는 동안 `aria-disabled`로 남겨 포커스를 지킵니다.
-- **긴 목록 대응**: 이전 회사에서 목록 항목이 약 10,000개 수준으로 늘었을 때 브라우저가 버벅이는 일을 겪어 가상 스크롤을 검토했습니다. 이 앱은 카카오 API 제한으로 10건씩 최대 500건까지만 늘어 그 규모에 이르지 않으므로, 과하다고 판단해 적용하지 않았습니다. 대신 도서 항목에 `content-visibility: auto`를 줬습니다(`BookItem.tsx`). 가짜 응답(썸네일 없음), 개발 빌드, 120Hz 기기 1대로 잰 값에서 500건은 다음 10건 붙이기 약 30ms, 스크롤 프레임 중앙값 8.3ms(120Hz의 한 프레임 간격)였습니다.
+- **접근성**: 기본 포커스 링과 커서는 `index.css` 한 곳에서 주고, 모양이 다른 검색창과 셀렉트만 따로 그립니다. 셀렉트는 WAI-ARIA select-only combobox 패턴으로 직접 만들어 화살표·Enter·Space·Esc로 다루고, "다시 시도" 버튼은 다시 받는 동안 `aria-disabled`로 남겨 포커스를 지킵니다.
+- **긴 목록 대응**: 이전 회사에서 목록 항목이 약 10,000개 수준으로 늘었을 때 브라우저가 버벅이는 일을 겪어 가상 스크롤을 검토했습니다. 이 앱은 카카오 API 제한으로 10건씩 최대 500건까지만 늘어 그 규모에 이르지 않으므로, 과하다고 판단해 적용하지 않았습니다. 대신 도서 항목에 `content-visibility: auto`를 줘서 화면 밖 항목의 레이아웃과 그리기를 브라우저가 건너뛰게 했습니다(`BookItem.tsx`). 가짜 응답(썸네일 없음), 개발 빌드, 120Hz 기기 1대로 잰 값에서 500건일 때 다음 10건을 붙이는 데 약 30ms, 스크롤 프레임 중앙값은 8.3ms(120Hz의 한 프레임 간격)였고, 한 번에 400건씩 붙여 10,000건부터는 프레임 시간이 17~28ms로 늘었습니다.
 - **오류·로딩·빈 상태**: 검색 중, 오프라인, 네트워크 오류마다 한글 문구를 보입니다. 다음 페이지가 실패하면 받은 목록은 그대로 두고 "다시 시도" 버튼을 보입니다(`SearchPage.tsx`).
 - **테스트**: 버그가 나기 쉬운 규칙(응답 변환, 가격 표시, 최근 검색어, 다음 페이지와 중복 제거, 찜 토글과 저장값 검증, `cn`)을 순수 함수로 빼서 Vitest로 테스트합니다(6개 파일, 41개). 화면 흐름은 브라우저에서 수동으로 확인했습니다.
 
