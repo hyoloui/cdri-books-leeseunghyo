@@ -125,7 +125,8 @@ export default function SearchPage() {
     <>
       {/* 화면 끝에 붙었을 때 숨 쉴 여백(py-6)을 두되, 같은 크기의 음수 마진으로 상쇄해 스크롤 전 위치는 시안 그대로 둔다. */}
       {/* 목록의 하트 버튼처럼 position이 있는 요소가 위로 올라오지 않게 z-10을 준다. */}
-      <div className="sticky top-0 z-10 -my-6 bg-white py-6">
+      {/* 뒤로 지나가는 목록이 은은하게 비치게 하되, 블러를 못 쓰는 브라우저에서도 글자가 읽히도록 흰색을 80%로 둔다. */}
+      <div className="sticky top-0 z-10 -my-6 bg-white/80 py-6 backdrop-blur-md">
         <h2 className="text-title2 text-text-title">도서 검색</h2>
         <div className="mt-7">
           {/* URL의 검색 조건(q와 target)이 바뀌면 폼을 새로 만들어 입력창을 URL 값으로 맞춘다. */}
