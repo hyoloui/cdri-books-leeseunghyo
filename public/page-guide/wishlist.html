@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>내가 찜한 책 페이지 가이드</title>
+  <link rel="stylesheet" href="guide.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><div class="logo">C</div><b>CERTICOS BOOKS</b><span>/ 페이지 가이드</span></div>
+
+  <header class="hero">
+    <div>
+      <p class="eyebrow">CERTICOS BOOKS / 내가 찜한 책</p>
+      <h1>내가 찜한 책 페이지 가이드</h1>
+      <p>페이지의 역할, 화면 주요 포인트, 실제 업무 순서를 살펴보세요.</p>
+    </div>
+    <nav class="page-switch" id="page-switch" aria-label="다른 페이지 가이드"></nav>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="intro">페이지 소개</button>
+    <button role="tab" data-tab="screen">화면 구성</button>
+    <button role="tab" data-tab="flow">업무 흐름</button>
+  </div>
+
+  <section data-panel="intro">
+    <div class="big-pic">
+      <div class="emoji">📚</div>
+      <div>
+        <h2>내 책꽂이처럼 찜한 책을 모아 두는 화면이에요</h2>
+        <p>도서 검색에서 하트를 누른 책이 최근에 찜한 순서로 모여요. 책 정보는 <b>브라우저 저장소(localStorage)</b>에 남아서 브라우저를 다시 열어도 그대로예요.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">여기서 하는 일</h2>
+    <div class="cards">
+      <div class="card"><div class="emoji">👀</div><h3>찜한 책 다시 보기</h3><p>검색하지 않아도 찜한 책 목록과 건수를 바로 볼 수 있어요.</p></div>
+      <div class="card"><div class="emoji">💔</div><h3>찜 취소하기</h3><p>하트를 다시 누르면 찜이 취소돼요. 책은 화면을 떠날 때까지 자리에 남아요.</p></div>
+      <div class="card"><div class="emoji">📖</div><h3>책 정보 펼쳐 보기</h3><p>도서 검색과 같은 항목이라 상세보기와 구매하기를 똑같이 쓸 수 있어요.</p></div>
+    </div>
+
+    <h2 class="section-title">어디로 이어지나요?</h2>
+    <div class="journey">
+      <span class="step">도서 검색 (하트로 찜하기)</span><span class="arrow">→</span>
+      <span class="step now">내가 찜한 책</span><span class="arrow">→</span>
+      <span class="step">도서 검색 (헤더 탭, 마지막 검색으로 돌아가요)</span>
+    </div>
+
+    <h2 class="section-title">알아두면 좋은 것</h2>
+    <div class="cards">
+      <div class="card"><div class="emoji">🌐</div><h3>서버와 통신하지 않아요</h3><p>이 화면은 카카오 API를 부르지 않고 브라우저에 저장된 값만 읽어요.</p></div>
+      <div class="card"><div class="emoji">🗂️</div><h3>다른 탭과 맞춰져요</h3><p>다른 탭에서 찜을 바꾸면 이 탭의 저장소도 다시 읽어요.</p></div>
+    </div>
+
+    <h2 class="section-title">개발자 메모</h2>
+    <div class="dev-notes"><ul>
+      <li>화면: <code>src/pages/WishlistPage.tsx</code>, 저장소: <code>src/features/wishlist/wishlistStore.ts</code> (Zustand <code>persist</code>, localStorage 키 <code>cdri-wishlist</code>, version 1).</li>
+      <li>진입 시점의 목록을 <code>useState</code>로 복사해 그려요. 그래서 찜을 취소해도 항목이 자리에 남고, 다시 찜한 책이 맨 위로 이동하지 않아요. 건수만 저장소를 따로 구독해 바로 바뀌어요.</li>
+      <li>불러올 때 <code>merge</code>에서 <code>toWishlist</code>로 검증해, 책 모양이 아닌 항목과 id가 겹치는 항목만 버려요. 쓰기가 실패하면 이번 실행 동안 메모리에만 남아요(<code>src/lib/persist.ts</code>).</li>
+      <li>10개씩 더 표시해요(<code>PAGE_SIZE</code>). 가상 스크롤은 적용하지 않았어요.</li>
+    </ul></div>
+  </section>
+
+  <section data-panel="screen" hidden>
+    <div class="ui-row screen-head">
+      <div>
+        <h2>내가 찜한 책</h2>
+        <p>번호를 누르면 오른쪽 설명이 강조돼요. 설명을 눌러도 화면 위치가 표시돼요.</p>
+      </div>
+      <span class="route">/wishlist</span>
+    </div>
+    <span class="disclaimer">코드 기반 UI 재현 · 실제 화면 캡처 아님 · 데이터는 설명용 예시</span>
+
+    <div class="screen-grid">
+      <div class="mock">
+        <div class="spot" data-n="1">
+          <div class="app-header">
+            <span class="logo-text">CERTICOS BOOKS</span>
+            <span class="tab">도서 검색</span>
+            <span class="tab on">내가 찜한 책</span>
+          </div>
+        </div>
+
+        <div class="app-body">
+          <div class="spot" data-n="2">
+            <div class="app-title">내가 찜한 책</div>
+            <span class="count">찜한 책 &nbsp; 총 <b>2</b>건</span>
+          </div>
+
+          <div class="spot" data-n="3">
+            <div class="book-row">
+              <div class="spot" data-n="4" style="margin:0;padding:3px">
+                <div class="thumb"><span class="heart">♥</span></div>
+              </div>
+              <div style="flex:1;min-width:0;display:flex;gap:10px;align-items:center">
+                <span class="book-title">예시 도서 제목</span><span class="muted">저자 A</span>
+              </div>
+              <span class="book-title">13,500원</span>
+              <div class="spot" data-n="5" style="margin:0;padding:3px"><span class="btn-blue">구매하기</span></div>
+              <span class="btn-gray">상세보기 ▾</span>
+            </div>
+          </div>
+
+          <div class="spot" data-n="6">
+            <div class="book-row" style="align-items:flex-start;padding-top:12px;padding-bottom:14px">
+              <div class="thumb big"><span class="heart" style="font-size:16px">♥</span></div>
+              <div style="flex:1;min-width:0;padding-top:6px">
+                <div><span class="book-title">예시 도서 제목 2</span> <span class="ui-muted">저자 B</span></div>
+                <div style="margin-top:12px;font-weight:700;color:#353c49">책 소개</div>
+                <div class="muted" style="margin-top:6px;font-size:10px;line-height:1.5">찜한 시점에 저장한 책 소개 문구가 표시돼요.</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+                <span class="btn-gray">상세보기 ▴</span>
+                <span style="margin-top:22px"><span class="ui-muted" style="font-size:10px">원가</span> <span class="book-title">18,000원</span></span>
+                <span class="btn-blue" style="width:120px">구매하기</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spot" data-n="7">
+            <div class="state ui-muted" style="font-size:11px">(화면에 보이지 않는 목록 끝 감시 영역)</div>
+          </div>
+
+          <p class="divider-label">찜한 책이 없을 때</p>
+          <div class="spot" data-n="8">
+            <div class="state">
+              <div style="font-size:28px" aria-hidden="true">📘</div>
+              찜한 책이 없습니다.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="points-wrap">
+        <div class="points-head">화면 주요 포인트 <span>8개</span></div>
+        <ol class="points">
+          <li class="point" data-n="1"><h3><span class="num">1</span>헤더 탭</h3><p>두 화면을 오가는 탭이에요. 지금 화면인 '내가 찜한 책'에 밑줄이 표시돼요.</p>
+            <div class="cond"><b>조건·동작</b>'도서 검색' 탭은 마지막으로 본 검색 주소로 돌아가요. 이 값은 새로고침하면 사라져 <code>/</code>로 가요. 근거: <code>src/components/Header.tsx:11-14</code>, <code>src/pages/Layout.tsx:6-10</code>, <code>src/features/search/lastSearchStore.ts:1-12</code></div></li>
+          <li class="point" data-n="2"><h3><span class="num">2</span>제목과 찜한 책 건수</h3><p>지금 찜해 둔 책 수예요.</p>
+            <div class="cond"><b>조건·동작</b>건수는 저장소의 목록 길이를 따로 구독해요. 그래서 찜을 취소하면 목록의 항목은 남아도 건수는 바로 줄어요. 근거: <code>src/pages/WishlistPage.tsx:10-14</code>, <code>:28-31</code></div></li>
+          <li class="point" data-n="3"><h3><span class="num">3</span>도서 항목</h3><p>찜한 책 한 권을 보여 주는 행이에요. 도서 검색 화면과 같은 모양이에요.</p>
+            <div class="cond"><b>조건·동작</b>최근에 찜한 책이 위에 와요. 찜한 시점에 저장한 책 정보를 그대로 그려서 검색하지 않아도 표시돼요. 근거: <code>src/pages/WishlistPage.tsx:37-44</code>, <code>src/features/wishlist/wishlist.ts:3-8</code>, <code>wishlistStore.ts:8-9</code></div></li>
+          <li class="point" data-n="4"><h3><span class="num">4</span>찜 하트</h3><p>누르면 찜이 취소되고, 다시 누르면 다시 찜해요.</p>
+            <div class="cond"><b>조건·동작</b>취소한 책도 이 화면을 떠날 때까지 자리에 남아 다시 누를 수 있어요. 바뀐 목록은 localStorage <code>cdri-wishlist</code>에 바로 저장돼요. 화면에 다시 들어오면 그때의 목록으로 바뀌어요. 근거: <code>src/pages/WishlistPage.tsx:17-19</code>, <code>src/features/wishlist/WishBookItem.tsx:12-15</code></div></li>
+          <li class="point" data-n="5"><h3><span class="num">5</span>구매하기</h3><p>책의 상세 페이지를 새 탭으로 열어요.</p>
+            <div class="cond"><b>조건·동작</b>찜할 때 저장한 <code>url</code>로 이동해요. 주소가 비어 있는 책은 같은 모양의 비활성 버튼으로 표시돼요. 근거: <code>src/components/BookItem.tsx:68-93</code></div></li>
+          <li class="point" data-n="6"><h3><span class="num">6</span>상세보기(펼친 항목)</h3><p>'상세보기'를 누르면 책 소개와 가격이 자세히 표시돼요.</p>
+            <div class="cond"><b>조건·동작</b>할인이 없는 책은 원가 한 행만 표시돼요. 할인 중이면 원가에 취소선을 긋고 할인가를 함께 표시해요. 근거: <code>src/components/BookItem.tsx:128-170</code>, <code>src/components/bookPrice.ts:4-11</code></div></li>
+          <li class="point" data-n="7"><h3><span class="num">7</span>목록 끝 감시 영역</h3><p>화면에는 보이지 않는 자리예요. 여기까지 스크롤하면 다음 10권이 표시돼요.</p>
+            <div class="cond"><b>조건·동작</b>목록 끝이 화면 200px 앞까지 오면 표시할 개수에 10을 더해요. 이미 저장된 목록을 나눠 그리는 것이라 요청은 보내지 않아요. 근거: <code>src/pages/WishlistPage.tsx:8</code>, <code>:20-24</code>, <code>src/lib/useIntersection.ts:8-18</code></div></li>
+          <li class="point" data-n="8"><h3><span class="num">8</span>빈 상태</h3><p>찜한 책이 하나도 없을 때 표시되는 안내예요.</p>
+            <div class="cond"><b>조건·동작</b>화면에 들어온 시점의 목록이 비어 있을 때 "찜한 책이 없습니다."가 표시돼요. 근거: <code>src/pages/WishlistPage.tsx:32-35</code></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section data-panel="flow" hidden>
+    <iframe class="flow-frame" title="내가 찜한 책 업무 흐름" data-src="flow/wishlist.html"></iframe>
+  </section>
+</div>
+<script src="guide.js"></script>
+</body>
+</html>
