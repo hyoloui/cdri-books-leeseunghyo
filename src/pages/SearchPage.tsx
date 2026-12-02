@@ -85,8 +85,8 @@ export default function SearchPage() {
   } else {
     content = (
       <>
-        {/* Shift+Tab으로 위쪽 항목에 포커스가 갈 때 고정된 검색 영역(붙었을 때 122px) 밑에 숨지 않게 한다. 포커스 링(4px)과 여유 6px을 더해 132px이다. */}
-        <ul className="mt-11 **:scroll-mt-33">
+        {/* Shift+Tab으로 위쪽 항목에 포커스가 갈 때 고정된 검색 영역(붙었을 때 82px) 밑에 숨지 않게 한다. 포커스 링(4px)과 여유 6px을 더해 92px이다. */}
+        <ul className="mt-11 **:scroll-mt-23">
           {data.books.map((book) => (
             <li key={book.id}>
               <BookItem
@@ -139,7 +139,7 @@ export default function SearchPage() {
       {/* 높이가 0이면 아래 영역의 음수 마진과 겹쳐 위치가 모호해지므로, 1px 높이를 주고 같은 크기의 음수 마진으로 상쇄한다. */}
       <div ref={stickyStartRef} className="-mt-px h-px" />
       {/* 안쪽 여백(pt-6, pb-4)은 같은 크기의 음수 마진으로 상쇄해 스크롤 전 위치는 시안 그대로 둔다. */}
-      {/* top을 음수로 줘 제목까지 화면 밖으로 올라간 뒤에 붙는다. 붙었을 때는 검색 줄 위에 16px만 남아 높이가 190px에서 122px로 준다. */}
+      {/* top을 음수로 줘 제목까지 화면 밖으로 올라간 뒤에 붙는다. 붙었을 때는 검색 줄과 위아래 16px만 남아 높이가 82px이다. */}
       {/* 목록의 하트 버튼처럼 position이 있는 요소가 위로 올라오지 않게 z-10을 준다. */}
       {/* 영역이 본문 폭만 차지하므로, 그림자가 좌우로 번져 잘린 띠처럼 보이지 않게 음수 spread로 아래쪽에만 떨어뜨린다. */}
       <div
@@ -153,10 +153,11 @@ export default function SearchPage() {
           {/* URL의 검색 조건(q와 target)이 바뀌면 폼을 새로 만들어 입력창을 URL 값으로 맞춘다. */}
           <SearchForm key={serializeSearchConditions({ q, target })} />
         </div>
-        {/* 검색 중 "총 0건"이 비치지 않게 숨기되, invisible로 자리는 남겨 레이아웃이 흔들리지 않게 한다. */}
-        <div className={cn('mt-6', q !== '' && isPending && 'invisible')}>
-          <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} />
-        </div>
+      </div>
+      {/* 건수 줄은 고정 영역 밖에 둬, 붙은 뒤에는 목록과 함께 영역 뒤로 지나가게 한다. */}
+      {/* 검색 중 "총 0건"이 비치지 않게 숨기되, invisible로 자리는 남겨 레이아웃이 흔들리지 않게 한다. */}
+      <div className={cn('mt-6', q !== '' && isPending && 'invisible')}>
+        <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} />
       </div>
       {content}
     </>
