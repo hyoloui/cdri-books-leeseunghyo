@@ -61,10 +61,13 @@ describe('toWishlist', () => {
       { id: 'c' },
       { ...book('d'), authors: [1] },
       { ...book('e'), price: '10000' },
-      { ...book(''), id: '' },
       book('f'),
     ]
     expect(toWishlist(broken).map((b) => b.id)).toEqual(['a', 'f'])
+  })
+
+  it('isbn과 주소가 모두 없어 id가 빈 책도 찜할 수 있으므로 버리지 않는다', () => {
+    expect(toWishlist([book('')]).map((b) => b.id)).toEqual([''])
   })
 
   it('id가 겹치면 앞의 것만 남긴다', () => {

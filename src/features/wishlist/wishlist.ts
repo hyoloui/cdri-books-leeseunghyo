@@ -14,7 +14,6 @@ function isBook(value: unknown): value is Book {
   const book = value as Record<string, unknown>
   return (
     isString(book.id) &&
-    book.id !== '' &&
     isString(book.title) &&
     Array.isArray(book.authors) &&
     book.authors.every(isString) &&
