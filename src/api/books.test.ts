@@ -34,6 +34,7 @@ describe('toBook', () => {
 
   it('JSON으로 저장했다 복원해도 같다 (찜 스냅샷 저장용)', () => {
     const book = toBook(doc)
-    expect(JSON.parse(JSON.stringify(book))).toEqual(book)
+    const restored: unknown = JSON.parse(JSON.stringify(book))
+    expect(restored).toEqual(book)
   })
 })

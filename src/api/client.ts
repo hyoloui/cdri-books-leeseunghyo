@@ -33,5 +33,6 @@ export async function kakaoGet<T>(
   })
   if (!response.ok) throw new ApiError(response.status)
 
-  return response.json()
+  // 응답 모양은 실행 중에 검증하지 않고, 호출한 쪽이 넘긴 T로 본다.
+  return response.json() as Promise<T>
 }
