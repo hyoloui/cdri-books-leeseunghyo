@@ -30,7 +30,8 @@ export default function SearchPage() {
   } = useBookSearch(q, target)
   // 실패한 뒤에는 "다시 시도" 버튼으로만 요청해, 감시 요소가 보이는 동안 실패한 요청이 되풀이되지 않게 한다.
   const sentinelRef = useIntersection(
-    fetchNextPage,
+    // 진행 중인 요청이 있으면 취소하고 다시 보내는 대신 그 요청을 그대로 기다린다.
+    () => fetchNextPage({ cancelRefetch: false }),
     hasNextPage && fetchStatus === 'idle' && !isFetchNextPageError,
   )
   const setLastSearch = useLastSearchStore((state) => state.setSearch)
