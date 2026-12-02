@@ -2,10 +2,12 @@ import { useEffect } from 'react'
 import BookItem from '@/components/BookItem'
 import EmptyState from '@/components/EmptyState'
 import ResultCount from '@/components/ResultCount'
+import { buttonStyles } from '@/components/buttonStyles'
 import { useLastSearchStore } from '@/features/search/lastSearchStore'
 import { cn } from '@/lib/cn'
 import SearchForm from '@/features/search/SearchForm'
 import { useBookSearch } from '@/features/search/useBookSearch'
+import { useIntersection } from '@/features/search/useIntersection'
 import {
   serializeSearchConditions,
   useSearchConditions,
@@ -15,13 +17,33 @@ const noop = () => {}
 
 export default function SearchPage() {
   const [{ q, target }] = useSearchConditions()
-  const { data, isPending, isError, error, fetchStatus } = useBookSearch(q, target)
+  const {
+    data,
+    isPending,
+    isLoadingError,
+    error,
+    fetchStatus,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+  } = useBookSearch(q, target)
+  // 실패한 뒤에는 "다시 시도" 버튼으로만 요청해, 감시 요소가 보이는 동안 실패한 요청이 되풀이되지 않게 한다.
+  const sentinelRef = useIntersection(
+    fetchNextPage,
+    hasNextPage && fetchStatus === 'idle' && !isFetchNextPageError,
+  )
   const setLastSearch = useLastSearchStore((state) => state.setSearch)
 
   // nuqs가 주소를 조금 늦게 쓰므로 window.location 대신 조건으로 쿼리스트링을 만든다.
   useEffect(() => {
     setLastSearch(serializeSearchConditions({ q, target }))
   }, [q, target, setLastSearch])
+
+  // 스크롤이 아래에 남아 있으면 감시 요소가 바로 보여 새 검색의 2페이지까지 요청된다.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [q, target])
 
   const emptyState = (
     <div className="mt-30">
@@ -42,7 +64,7 @@ export default function SearchPage() {
     )
   } else if (isPending) {
     content = <p className="mt-11 text-center text-caption text-text-secondary">검색 중입니다.</p>
-  } else if (isError) {
+  } else if (isLoadingError) {
     content = (
       <p className="mt-11 text-center text-caption text-text-secondary">
         {/* fetch 자체가 실패하면 브라우저의 영문 메시지(TypeError)가 오므로 우리 문구로 바꾼다. */}
@@ -53,19 +75,38 @@ export default function SearchPage() {
     content = emptyState
   } else {
     content = (
-      <ul className="mt-11">
-        {data.books.map((book) => (
-          <li key={book.id}>
-            <BookItem
-              book={book}
-              isExpanded={false}
-              isWished={false}
-              onToggleExpand={noop}
-              onToggleWish={noop}
-            />
-          </li>
-        ))}
-      </ul>
+      <>
+        <ul className="mt-11">
+          {data.books.map((book) => (
+            <li key={book.id}>
+              <BookItem
+                book={book}
+                isExpanded={false}
+                isWished={false}
+                onToggleExpand={noop}
+                onToggleWish={noop}
+              />
+            </li>
+          ))}
+        </ul>
+        {isFetchingNextPage ? (
+          <p className="py-6 text-center text-caption text-text-secondary">불러오는 중입니다.</p>
+        ) : (
+          isFetchNextPageError && (
+            <div className="flex flex-col items-center gap-3 py-6">
+              <p className="text-caption text-text-secondary">다음 목록을 불러오지 못했습니다.</p>
+              <button
+                type="button"
+                className={cn(buttonStyles.outlineSmall, 'w-[72px]')}
+                onClick={() => fetchNextPage()}
+              >
+                다시 시도
+              </button>
+            </div>
+          )
+        )}
+        <div ref={sentinelRef} />
+      </>
     )
   }
 
