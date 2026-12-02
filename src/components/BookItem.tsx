@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import type { Book } from '@/api/books'
 import chevronIcon from '@/assets/icon-chevron.svg'
 import likeFillIcon from '@/assets/icon-like-fill.svg'
@@ -12,19 +13,14 @@ const skipOffscreen = '[content-visibility:auto] [contain-intrinsic-height:auto_
 
 type Props = {
   book: Book
-  isExpanded: boolean
   isWished: boolean
-  onToggleExpand: () => void
   onToggleWish: () => void
 }
 
-export default function BookItem({
-  book,
-  isExpanded,
-  isWished,
-  onToggleExpand,
-  onToggleWish,
-}: Props) {
+export default function BookItem({ book, isWished, onToggleWish }: Props) {
+  // 여러 항목을 함께 펼칠 수 있고 부모가 알 필요가 없어 항목마다 따로 둔다. 목록 key가 id라 항목이 늘어도 유지된다.
+  const [isExpanded, setIsExpanded] = useState(false)
+  const refocusDetail = useRef(false)
   const discounted = hasDiscount(book)
   const authors = book.authors.join(', ')
 
@@ -48,10 +44,19 @@ export default function BookItem({
       />
     </button>
   )
+  // 접힘과 펼침에서 버튼의 자리가 달라 버튼이 새로 만들어지므로, 누른 뒤 키보드 포커스가 사라지지 않게 다시 준다.
   const detailButton = (
     <button
+      ref={(button) => {
+        if (!button || !refocusDetail.current) return
+        refocusDetail.current = false
+        button.focus()
+      }}
       type="button"
-      onClick={onToggleExpand}
+      onClick={() => {
+        refocusDetail.current = true
+        setIsExpanded(!isExpanded)
+      }}
       aria-label={`${book.title} 상세보기`}
       aria-expanded={isExpanded}
       className={cn(buttonStyles.secondaryLarge, 'w-[115px]')}
@@ -60,6 +65,32 @@ export default function BookItem({
       <img src={chevronIcon} alt="" className={isExpanded ? 'rotate-180' : ''} />
     </button>
   )
+  // 주소가 빈 책은 href=""가 지금 화면을 새 탭으로 열므로, 링크 대신 같은 모양의 비활성 버튼을 둔다.
+  const buyLink = (className: string) =>
+    book.url ? (
+      <a
+        href={book.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${book.title} 구매하기`}
+        className={cn(buttonStyles.primaryLarge, className)}
+      >
+        구매하기
+      </a>
+    ) : (
+      <button
+        type="button"
+        disabled
+        aria-label={`${book.title} 구매하기`}
+        className={cn(
+          buttonStyles.primaryLarge,
+          'opacity-50 hover:bg-primary active:brightness-100',
+          className,
+        )}
+      >
+        구매하기
+      </button>
+    )
 
   if (!isExpanded) {
     return (
@@ -87,15 +118,7 @@ export default function BookItem({
         </div>
         <p className="text-title3">{formatPrice(displayPrice(book))}</p>
         <div className="ml-[58px] flex gap-2">
-          <a
-            href={book.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${book.title} 구매하기`}
-            className={cn(buttonStyles.primaryLarge, 'w-[115px]')}
-          >
-            구매하기
-          </a>
+          {buyLink('w-[115px]')}
           {detailButton}
         </div>
       </article>
@@ -117,7 +140,8 @@ export default function BookItem({
 
       <div className="ml-8 min-w-0 flex-1 pt-5">
         <div className="flex items-center gap-4">
-          <h3 className="text-title3">{book.title}</h3>
+          {/* 긴 제목이 두 줄이 되면 행간 18px은 줄이 붙어 보여 24px로 넓히고, 늘어난 6px은 음수 마진으로 상쇄해 한 줄일 때의 배치는 그대로 둔다. */}
+          <h3 className="-my-[3px] text-title3 leading-6">{book.title}</h3>
           <p className="shrink-0 text-body2 text-text-subtitle">{authors}</p>
         </div>
         <h4 className="mt-[26px] text-body2-bold">책 소개</h4>
@@ -141,15 +165,7 @@ export default function BookItem({
             </div>
           )}
         </dl>
-        <a
-          href={book.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${book.title} 구매하기`}
-          className={cn(buttonStyles.primaryLarge, 'mt-7 w-60')}
-        >
-          구매하기
-        </a>
+        {buyLink('mt-7 w-60')}
       </div>
     </article>
   )

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import BookItem from '@/components/BookItem'
 import EmptyState from '@/components/EmptyState'
 import ResultCount from '@/components/ResultCount'
 import { buttonStyles } from '@/components/buttonStyles'
@@ -7,13 +6,12 @@ import { useLastSearchStore } from '@/features/search/lastSearchStore'
 import { cn } from '@/lib/cn'
 import SearchForm from '@/features/search/SearchForm'
 import { useBookSearch } from '@/features/search/useBookSearch'
-import { useIntersection } from '@/features/search/useIntersection'
 import {
   serializeSearchConditions,
   useSearchConditions,
 } from '@/features/search/useSearchConditions'
-
-const noop = () => {}
+import WishBookItem from '@/features/wishlist/WishBookItem'
+import { useIntersection } from '@/lib/useIntersection'
 
 export default function SearchPage() {
   const [{ q, target }] = useSearchConditions()
@@ -86,16 +84,11 @@ export default function SearchPage() {
     content = (
       <>
         {/* Shift+Tab으로 위쪽 항목에 포커스가 갈 때 고정된 검색 영역(붙었을 때 82px) 밑에 숨지 않게 한다. 포커스 링(4px)과 여유 6px을 더해 92px이다. */}
-        <ul className="mt-11 **:scroll-mt-23">
+        {/* 같은 책이 다음 검색 결과에도 있으면 펼친 상태가 따라오므로, 조건이 바뀌면 목록을 새로 만들어 모두 접는다. */}
+        <ul key={serializeSearchConditions({ q, target })} className="mt-11 **:scroll-mt-23">
           {data.books.map((book) => (
             <li key={book.id}>
-              <BookItem
-                book={book}
-                isExpanded={false}
-                isWished={false}
-                onToggleExpand={noop}
-                onToggleWish={noop}
-              />
+              <WishBookItem book={book} />
             </li>
           ))}
         </ul>
