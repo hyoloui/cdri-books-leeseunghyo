@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import BookItem from '@/components/BookItem'
 import EmptyState from '@/components/EmptyState'
 import ResultCount from '@/components/ResultCount'
@@ -47,7 +47,7 @@ export default function SearchPage() {
     </div>
   )
 
-  let content
+  let content: ReactNode
   if (q === '') {
     // 시안에서 검색 전 화면과 결과 없음 화면이 같다.
     content = emptyState
