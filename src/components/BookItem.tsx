@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import type { Book } from '@/api/books'
 import chevronIcon from '@/assets/icon-chevron.svg'
 import likeFillIcon from '@/assets/icon-like-fill.svg'
@@ -12,19 +13,14 @@ const skipOffscreen = '[content-visibility:auto] [contain-intrinsic-height:auto_
 
 type Props = {
   book: Book
-  isExpanded: boolean
   isWished: boolean
-  onToggleExpand: () => void
   onToggleWish: () => void
 }
 
-export default function BookItem({
-  book,
-  isExpanded,
-  isWished,
-  onToggleExpand,
-  onToggleWish,
-}: Props) {
+export default function BookItem({ book, isWished, onToggleWish }: Props) {
+  // 여러 항목을 함께 펼칠 수 있고 부모가 알 필요가 없어 항목마다 따로 둔다. 목록 key가 id라 항목이 늘어도 유지된다.
+  const [isExpanded, setIsExpanded] = useState(false)
+  const refocusDetail = useRef(false)
   const discounted = hasDiscount(book)
   const authors = book.authors.join(', ')
 
@@ -48,10 +44,19 @@ export default function BookItem({
       />
     </button>
   )
+  // 접힘과 펼침에서 버튼의 자리가 달라 버튼이 새로 만들어지므로, 누른 뒤 키보드 포커스가 사라지지 않게 다시 준다.
   const detailButton = (
     <button
+      ref={(button) => {
+        if (!button || !refocusDetail.current) return
+        refocusDetail.current = false
+        button.focus()
+      }}
       type="button"
-      onClick={onToggleExpand}
+      onClick={() => {
+        refocusDetail.current = true
+        setIsExpanded(!isExpanded)
+      }}
       aria-label={`${book.title} 상세보기`}
       aria-expanded={isExpanded}
       className={cn(buttonStyles.secondaryLarge, 'w-[115px]')}
@@ -60,7 +65,6 @@ export default function BookItem({
       <img src={chevronIcon} alt="" className={isExpanded ? 'rotate-180' : ''} />
     </button>
   )
-
   // 주소가 빈 책은 href=""가 지금 화면을 새 탭으로 열므로 링크를 끄고 비활성으로 보여 준다.
   const buyLink = (className: string) => (
     <a
