@@ -1,5 +1,5 @@
 // 가이드 페이지 목록: 새 가이드는 여기에 한 줄 추가 (페이지 전환 팝오버의 유일한 출처)
-// group: 사용자에게 보이는 화면 묶음 이름(이 앱은 헤더 탭 두 개뿐이라 하나로 묶는다), icon: 앱에 메뉴 아이콘이 없어 비운다
+// group: 사용자에게 보이는 화면 묶음 이름(이 앱은 헤더 탭 두 개뿐이라 하나로 묶는다), icon: 아이콘 클래스(이 앱은 메뉴 아이콘이 없어 비운다)
 const GUIDE_PAGES = [
   { group: 'CERTICOS BOOKS', icon: '', file: 'search.html', name: '도서 검색', route: '/' },
   { group: 'CERTICOS BOOKS', icon: '', file: 'wishlist.html', name: '내가 찜한 책', route: '/wishlist' },
@@ -37,7 +37,7 @@ const GUIDE_PAGES = [
                 .filter((p) => p.group === g)
                 .map(
                   (p) => `<a class="ps-item" href="${p.file}"${p.file === current ? ' aria-current="page"' : ''}>
-                    ${p.icon ? `<span class="ps-icon"><i class="asi-icon ${p.icon}" aria-hidden="true"></i></span>` : ''}<span class="ps-name">${p.name}</span><code>${p.route}</code></a>`
+                    ${p.icon ? `<span class="ps-icon"><i class="${p.icon}" aria-hidden="true"></i></span>` : ''}<span class="ps-name">${p.name}</span><code>${p.route}</code></a>`
                 )
                 .join('')
           )
