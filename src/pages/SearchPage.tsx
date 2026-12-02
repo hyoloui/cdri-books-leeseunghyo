@@ -145,7 +145,7 @@ export default function SearchPage() {
       {/* 영역이 본문 폭만 차지하므로, 그림자가 좌우로 번져 잘린 띠처럼 보이지 않게 음수 spread로 아래쪽에만 떨어뜨린다. */}
       <div
         className={cn(
-          'sticky -top-15 z-10 -mt-6 -mb-4 bg-white/50 pt-6 pb-4 backdrop-blur-[6px] transition-shadow',
+          'sticky -top-15 z-10 -mt-6 -mb-4 rounded-b-lg bg-white/50 pt-6 pb-4 backdrop-blur-[6px] transition-shadow',
           isStuck && 'shadow-[0_8px_8px_-8px_rgb(0_0_0/0.15)]',
         )}
       >
