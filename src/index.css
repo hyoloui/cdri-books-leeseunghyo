@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
-/* 테스트 문자열과 cn 설정의 키 이름(container, shadow)이 쓰지 않는 CSS로 만들어지지 않게 검사에서 뺀다. */
+/* 테스트 문자열, cn 설정의 키 이름(container, shadow), 페이지 가이드의 단어가 쓰지 않는 CSS로 만들어지지 않게 검사에서 뺀다. */
 @source not "./**/*.test.ts";
 @source not "./lib/cn.ts";
+@source not "../public";
 
 /* 토큰 이름은 Figma 스타일 이름을 따른다(Text/Primary는 --color-text-primary, Title1은 --text-title1). */
 @theme {
