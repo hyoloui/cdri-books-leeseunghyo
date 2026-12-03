@@ -4,7 +4,12 @@ export class ApiError extends Error {
   status: number
 
   constructor(status: number) {
-    super(`카카오 API 요청이 실패했습니다. (상태 코드 ${status})`)
+    // 401은 키를 잘못 넣었을 때 오므로, 상태 코드 대신 키 확인을 안내한다.
+    super(
+      status === 401
+        ? '카카오 API 키 인증에 실패했습니다. .env 파일의 VITE_KAKAO_REST_API_KEY가 올바른지 확인하고 개발 서버를 다시 시작하세요.'
+        : `카카오 API 요청이 실패했습니다. (상태 코드 ${status})`,
+    )
     this.name = 'ApiError'
     this.status = status
   }
