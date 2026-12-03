@@ -143,7 +143,7 @@
           <li class="point" data-n="3"><h3><span class="num">3</span>도서 항목</h3><p>찜한 책 한 권을 보여 주는 행이에요. 도서 검색 화면과 같은 모양이에요.</p>
             <div class="cond"><b>조건·동작</b>최근에 찜한 책이 위에 와요. 찜한 시점에 저장한 책 정보를 그대로 그려서 검색하지 않아도 표시돼요. 근거: <code>src/pages/WishlistPage.tsx:37-44</code>, <code>src/features/wishlist/wishlist.ts:3-8</code>, <code>wishlistStore.ts:8-9</code></div></li>
           <li class="point" data-n="4"><h3><span class="num">4</span>찜 하트</h3><p>누르면 찜이 취소되고, 다시 누르면 다시 찜해요.</p>
-            <div class="cond"><b>조건·동작</b>취소한 책도 이 화면을 떠날 때까지 자리에 남아 다시 누를 수 있어요. 바뀐 목록은 localStorage <code>cdri-wishlist</code>에 바로 저장돼요. 화면에 다시 들어오면 그때의 목록으로 바뀌어요. 근거: <code>src/pages/WishlistPage.tsx:17-19</code>, <code>src/features/wishlist/WishBookItem.tsx:12-15</code></div></li>
+            <div class="cond"><b>조건·동작</b>취소한 책도 이 화면을 떠날 때까지 자리에 남아 다시 누를 수 있어요. 바뀐 목록은 localStorage <code>cdri-wishlist</code>에 바로 저장돼요. 화면에 다시 들어오면 그때의 목록으로 바뀌어요. 근거: <code>src/pages/WishlistPage.tsx:17-19</code>, <code>src/features/wishlist/WishBookItem.tsx:14-17</code></div></li>
           <li class="point" data-n="5"><h3><span class="num">5</span>구매하기</h3><p>책의 상세 페이지를 새 탭으로 열어요.</p>
             <div class="cond"><b>조건·동작</b>찜할 때 저장한 <code>url</code>로 이동해요. 주소가 비어 있는 책은 같은 모양의 비활성 버튼으로 표시돼요. 근거: <code>src/components/BookItem.tsx:68-93</code></div></li>
           <li class="point" data-n="6"><h3><span class="num">6</span>상세보기(펼친 항목)</h3><p>'상세보기'를 누르면 책 소개와 가격이 자세히 표시돼요.</p>
