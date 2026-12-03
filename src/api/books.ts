@@ -32,7 +32,7 @@ export type Book = {
 
 export type SearchTarget = 'title' | 'isbn' | 'publisher' | 'person'
 
-export type SearchParams = {
+type SearchParams = {
   query: string
   target?: SearchTarget
   page: number
