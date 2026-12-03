@@ -1,4 +1,4 @@
-export const MAX_RECENT_KEYWORDS = 8
+const MAX_RECENT_KEYWORDS = 8
 
 export function addKeyword(keywords: string[], keyword: string): string[] {
   const trimmed = keyword.trim()

@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest'
-import { toBook, type KakaoDocument } from './books'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { searchBooks, toBook, type KakaoDocument } from './books'
+import { InvalidResponseError } from './client'
 
 const doc: KakaoDocument = {
   title: '미움받을 용기',
@@ -36,5 +37,33 @@ describe('toBook', () => {
     const book = toBook(doc)
     const restored: unknown = JSON.parse(JSON.stringify(book))
     expect(restored).toEqual(book)
+  })
+})
+
+describe('searchBooks', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.unstubAllGlobals()
+  })
+
+  function respondWith(body: unknown) {
+    vi.stubEnv('VITE_KAKAO_REST_API_KEY', 'test-key')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify(body))))
+  }
+
+  it('documents가 배열이 아니면 InvalidResponseError를 던진다', async () => {
+    respondWith({ meta: { total_count: 0, pageable_count: 0, is_end: true } })
+
+    await expect(searchBooks({ query: '한강', page: 1, size: 10 })).rejects.toBeInstanceOf(
+      InvalidResponseError,
+    )
+  })
+
+  it('meta가 없으면 InvalidResponseError를 던진다', async () => {
+    respondWith({ documents: [doc] })
+
+    await expect(searchBooks({ query: '한강', page: 1, size: 10 })).rejects.toBeInstanceOf(
+      InvalidResponseError,
+    )
   })
 })

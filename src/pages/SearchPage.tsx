@@ -13,8 +13,13 @@ import {
 import WishBookItem from '@/features/wishlist/WishBookItem'
 import { useIntersection } from '@/lib/useIntersection'
 
+function notice(text: string) {
+  return <p className="mt-11 text-center text-caption text-text-secondary">{text}</p>
+}
+
 export default function SearchPage() {
   const [{ q, target }] = useSearchConditions()
+  const searchKey = serializeSearchConditions({ q, target })
   const {
     data,
     isPending,
@@ -49,8 +54,8 @@ export default function SearchPage() {
 
   // nuqs가 주소를 조금 늦게 쓰므로 window.location 대신 조건으로 쿼리스트링을 만든다.
   useEffect(() => {
-    setLastSearch(serializeSearchConditions({ q, target }))
-  }, [q, target, setLastSearch])
+    setLastSearch(searchKey)
+  }, [searchKey, setLastSearch])
 
   const emptyState = (
     <div className="mt-30">
@@ -64,20 +69,11 @@ export default function SearchPage() {
     content = emptyState
   } else if (isPending && fetchStatus === 'paused') {
     // 오프라인이면 React Query가 요청을 멈추고 기다리므로 로딩 문구가 끝나지 않는다.
-    content = (
-      <p className="mt-11 text-center text-caption text-text-secondary">
-        인터넷에 연결되어 있지 않습니다.
-      </p>
-    )
+    content = notice('인터넷에 연결되어 있지 않습니다.')
   } else if (isPending) {
-    content = <p className="mt-11 text-center text-caption text-text-secondary">검색 중입니다.</p>
+    content = notice('검색 중입니다.')
   } else if (isLoadingError) {
-    content = (
-      <p className="mt-11 text-center text-caption text-text-secondary">
-        {/* fetch 자체가 실패하면 브라우저의 영문 메시지(TypeError)가 오므로 우리 문구로 바꾼다. */}
-        {error instanceof TypeError ? '네트워크 오류로 검색하지 못했습니다.' : error.message}
-      </p>
-    )
+    content = notice(error.message)
   } else if (data.books.length === 0) {
     content = emptyState
   } else {
@@ -85,7 +81,7 @@ export default function SearchPage() {
       <>
         {/* Shift+Tab으로 위쪽 항목에 포커스가 갈 때 고정된 검색 영역(붙었을 때 82px) 밑에 숨지 않게 한다. 포커스 링(4px)과 여유 6px을 더해 92px이다. */}
         {/* 같은 책이 다음 검색 결과에도 있으면 펼친 상태가 따라오므로, 조건이 바뀌면 목록을 새로 만들어 모두 접는다. */}
-        <ul key={serializeSearchConditions({ q, target })} className="mt-11 **:scroll-mt-23">
+        <ul key={searchKey} className="mt-11 **:scroll-mt-23">
           {data.books.map((book) => (
             <li key={book.id}>
               <WishBookItem book={book} />
@@ -144,12 +140,12 @@ export default function SearchPage() {
         <h2 className="text-title2 text-text-title">도서 검색</h2>
         <div className="mt-7">
           {/* URL의 검색 조건(q와 target)이 바뀌면 폼을 새로 만들어 입력창을 URL 값으로 맞춘다. */}
-          <SearchForm key={serializeSearchConditions({ q, target })} />
+          <SearchForm key={searchKey} />
         </div>
       </div>
       {/* 건수 줄은 고정 영역 밖에 둬, 붙은 뒤에는 목록과 함께 영역 뒤로 지나가게 한다. */}
-      {/* 검색 중 "총 0건"이 비치지 않게 숨기되, invisible로 자리는 남겨 레이아웃이 흔들리지 않게 한다. */}
-      <div className={cn('mt-6', q !== '' && isPending && 'invisible')}>
+      {/* 건수는 받은 데이터가 있을 때만 보인다. 검색 중이나 첫 요청 실패 때 "총 0건"을 숨기되, invisible로 자리는 남겨 아래 문구가 움직이지 않게 한다. */}
+      <div className={cn('mt-6', q !== '' && data === undefined && 'invisible')}>
         <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} />
       </div>
       {content}
