@@ -63,7 +63,7 @@ npm run preview   # 빌드 결과 미리 보기 (vite preview)
 - `src/api/books.ts`: 카카오 책 검색을 요청하는 `searchBooks`와, 응답 문서를 앱 전용 `Book` 타입으로 바꾸는 `toBook`이 있습니다.
 - `src/features/search/useBookSearch.ts`: 검색 조건을 queryKey로 쓰는 무한 스크롤 쿼리(`useInfiniteQuery`) 훅입니다.
 - `src/features/wishlist/wishlistStore.ts`: 찜 목록을 localStorage에 저장하는 Zustand 저장소입니다.
-- `src/main.tsx`: React Query 기본 옵션(`staleTime`, 창 포커스 재요청, 재시도 조건)을 정합니다.
+- `src/main.tsx`: React Query 기본 옵션(`staleTime`, 창 포커스 재요청)을 정하고, 재시도 조건으로 `src/api/client.ts`의 `shouldRetry`를 연결합니다.
 
 전체 트리와 나머지 파일 설명은 [STRUCTURE.md](STRUCTURE.md)에 있습니다.
 
