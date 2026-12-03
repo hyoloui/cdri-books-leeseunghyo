@@ -46,10 +46,15 @@ export default function SearchForm() {
         <div className="absolute top-0 left-0 z-10">
           <SearchBox
             value={input}
-            onChange={setInput}
+            // Esc로 닫은 뒤 다시 입력하면 목록을 다시 연다.
+            onChange={(value) => {
+              setInput(value)
+              setIsRecentOpen(true)
+            }}
             onSubmit={() => searchAll(input)}
             onFocus={() => setIsRecentOpen(true)}
             onBlur={() => setIsRecentOpen(false)}
+            onCloseRecent={() => setIsRecentOpen(false)}
             isRecentOpen={isRecentOpen}
             recentKeywords={keywords}
             onSelectKeyword={searchAll}

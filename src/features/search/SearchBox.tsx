@@ -10,6 +10,7 @@ type Props = {
   onSubmit: () => void
   onFocus: () => void
   onBlur: () => void
+  onCloseRecent: () => void
   isRecentOpen: boolean
   recentKeywords: string[]
   onSelectKeyword: (keyword: string) => void
@@ -22,6 +23,7 @@ export default function SearchBox({
   onSubmit,
   onFocus,
   onBlur,
+  onCloseRecent,
   isRecentOpen,
   recentKeywords,
   onSelectKeyword,
@@ -37,6 +39,13 @@ export default function SearchBox({
       // 포커스가 입력창에서 최근 검색어 버튼으로 옮겨 가도 패널이 닫히지 않게, 영역 밖으로 나갈 때만 알린다.
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) onBlur()
+      }}
+      // 한글 조합 중의 Esc는 조합만 끝내게 둔다.
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape' || !isOpen || e.nativeEvent.isComposing) return
+        // 목록의 버튼에서 눌러도 입력창으로 포커스를 옮긴다. 이때 불리는 onFocus(열기)보다 닫기가 뒤에 와야 닫힌다.
+        inputRef.current?.focus()
+        onCloseRecent()
       }}
       // 링을 입력창이 아니라 상자에 줘야 알약 모양을 따라 그려진다.
       className={cn(
