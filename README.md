@@ -20,8 +20,8 @@ CDRI 프런트엔드 사전과제로 만든 도서 검색 앱입니다(지원자
 
 | 화면 | 경로 | 주요 기능 |
 |---|---|---|
-| 📖 도서 검색 | `/` | 전체 검색·상세 검색(제목, 저자명, 출판사), 10건씩 무한 스크롤, 펼침으로 소개·가격 확인, 구매하기 새 탭 열기 |
-| ❤️ 내가 찜한 책 | `/wishlist` | 최근 찜한 순서대로 10개씩 표시, `localStorage` 유지로 브라우저 재실행 후에도 보존 |
+| 도서 검색 | `/` | 전체 검색·상세 검색(제목, 저자명, 출판사), 10건씩 무한 스크롤, 펼침으로 소개·가격 확인, 구매하기 새 탭 열기 |
+| 내가 찜한 책 | `/wishlist` | 최근 찜한 순서대로 10개씩 표시, `localStorage` 유지로 브라우저 재실행 후에도 보존 |
 
 <details>
 <summary>사용 기술 스택 (<code>package.json</code> 기준)</summary>
@@ -49,9 +49,9 @@ Node 26이 필요합니다([`.nvmrc`](.nvmrc)).
 
 ### 빠른 시작
 
-- [ ] Node 26 설치 및 패키지 설치
-- [ ] `.env` 파일 생성 및 `VITE_KAKAO_REST_API_KEY` 입력
-- [ ] 개발 서버 실행 후 `http://localhost:5173` 접속
+1. Node 26 설치 및 패키지 설치
+2. `.env` 파일 생성 및 `VITE_KAKAO_REST_API_KEY` 입력
+3. 개발 서버 실행 후 `http://localhost:5173` 접속
 
 ```bash
 nvm install       # nvm을 쓰는 경우, .nvmrc의 버전을 설치하고 전환
@@ -81,7 +81,7 @@ VITE_KAKAO_REST_API_KEY=<카카오 REST API 키>
 | `npm run preview` | `vite preview` | 빌드 결과 미리 보기 |
 
 <details>
-<summary>📄 페이지 가이드 열기 (개발 서버 전용)</summary>
+<summary>페이지 가이드 열기 (개발 서버 전용)</summary>
 
 개발 서버를 켠 상태에서 아래 주소로 엽니다. 터미널에 다른 포트가 표시되면 그 포트를 씁니다.
 
@@ -130,7 +130,7 @@ flowchart LR
 - [`src/main.tsx`](src/main.tsx): React Query 기본 옵션(`staleTime`, 창 포커스 재요청)을 정하고, 재시도 조건으로 [`src/api/client.ts`](src/api/client.ts)의 `shouldRetry`를 연결합니다.
 
 <details>
-<summary>📁 폴더 트리 요약 보기 (전체 설명은 STRUCTURE.md)</summary>
+<summary>폴더 트리 요약 보기 (전체 설명은 STRUCTURE.md)</summary>
 
 ```text
 src/
@@ -166,8 +166,7 @@ public/page-guide/       # 개발 서버 전용 정적 페이지 가이드
 | **Tailwind CSS v4, `@tailwindcss/vite`** | 스타일·빌드 | 시안의 색상과 글자 크기를 `@theme` 토큰으로 정의해 모든 컴포넌트가 같은 값을 씁니다. `@tailwindcss/vite`는 Tailwind를 Vite 빌드에 연결하는 플러그인입니다. |
 | **clsx, tailwind-merge** | 클래스 병합 | 조건에 따라 클래스를 합치고(`clsx`) 겹치는 Tailwind 클래스는 뒤의 것만 남기려고(`tailwind-merge`) 넣었습니다. 둘을 묶은 `cn()`은 클래스를 합치거나 바꾸는 곳에서만 씁니다. |
 
-> [!TIP]
-> 린트는 프로젝트를 만들 때 함께 설정된 `oxlint`를 그대로 썼고, API 요청이 GET 하나뿐이라 `axios` 없이 `fetch`를 씁니다.
+린트는 프로젝트를 만들 때 함께 설정된 `oxlint`를 그대로 썼고, API 요청이 GET 하나뿐이라 `axios` 없이 `fetch`를 씁니다.
 
 ---
 
@@ -191,7 +190,7 @@ public/page-guide/       # 개발 서버 전용 정적 페이지 가이드
 - **긴 목록 대응** (`BookItem.tsx`): 이전 회사에서 목록 항목이 약 10,000개 수준으로 늘었을 때 브라우저가 버벅이는 일을 겪어 가상 스크롤을 검토했습니다. 이 앱은 카카오 API 제한으로 10건씩 최대 500건까지만 늘어 그 규모에 이르지 않으므로 과하다고 판단해 적용하지 않고, 대신 도서 항목에 `content-visibility: auto`를 줘서 화면 밖 항목의 레이아웃과 그리기를 브라우저가 건너뛰게 했습니다.
 
 <details>
-<summary>📊 120Hz 기기 기준 렌더링 측정 수치 (가짜 응답·개발 빌드)</summary>
+<summary>120Hz 기기 기준 렌더링 측정 수치 (가짜 응답·개발 빌드)</summary>
 
 가짜 응답(썸네일 없음), 개발 빌드, 120Hz 기기 1대로 잰 값입니다.
 
@@ -209,7 +208,7 @@ public/page-guide/       # 개발 서버 전용 정적 페이지 가이드
 - **단위 테스트 (7개 파일, 56개)**: 버그가 나기 쉬운 규칙(응답 변환, 가격 표시, 최근 검색어, 다음 페이지와 중복 제거, 찜 토글과 저장값 검증, 오류 문구와 재시도 조건, `cn`)은 순수 함수로 빼고, 요청 함수가 네트워크 오류·취소·실패 응답·읽지 못한 응답을 구분하는지는 `fetch`를 가짜로 바꿔 Vitest로 테스트합니다. 화면 흐름은 브라우저에서 수동으로 확인했습니다.
 
 <details>
-<summary>🧪 테스트 파일별 구성 (7개 파일, 56개)</summary>
+<summary>테스트 파일별 구성 (7개 파일, 56개)</summary>
 
 | 테스트 파일 | 검증 대상 | 테스트 수 |
 |---|---|---:|
