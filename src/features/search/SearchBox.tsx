@@ -69,7 +69,7 @@ export default function SearchBox({
           id={inputId}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="검색어를 입력하세요"
+          placeholder="검색어 입력"
           className="h-full flex-1 bg-transparent pr-5 text-caption text-black outline-none placeholder:text-text-subtitle"
         />
       </form>
