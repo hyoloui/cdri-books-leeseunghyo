@@ -65,12 +65,16 @@ cp .env.example .env
 VITE_KAKAO_REST_API_KEY=<카카오 REST API 키>
 ```
 
+```bash
+npm run dev       # http://localhost:5173
+```
+
 > [!IMPORTANT]
 > API 키가 없으면 검색 결과 자리에 키를 넣으라는 안내 문구가 나옵니다. `.env`를 고친 뒤에는 개발 서버를 다시 시작해야 반영됩니다.
 
 ### 실행 스크립트
 
-`npm run dev`를 실행한 뒤 `http://localhost:5173`을 엽니다(포트는 따로 설정하지 않아 Vite 기본값입니다).
+포트는 따로 설정하지 않아 Vite 기본값(5173)입니다.
 
 | 명령어 | 실행 내용 | 설명 |
 |---|---|---|
