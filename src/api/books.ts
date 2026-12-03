@@ -43,7 +43,6 @@ export type SearchResult = {
   books: Book[]
   isEnd: boolean
   totalCount: number
-  pageableCount: number
 }
 
 // isbn이 빈 책도 있어 id가 비지 않도록 url로 대신한다.
@@ -74,6 +73,5 @@ export async function searchBooks(
     books: data.documents.map(toBook),
     isEnd: data.meta.is_end,
     totalCount: data.meta.total_count,
-    pageableCount: data.meta.pageable_count,
   }
 }
