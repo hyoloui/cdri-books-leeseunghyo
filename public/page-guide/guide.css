@@ -180,7 +180,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1
 .mock .state { text-align: center; color: #6d7582; padding: 10px 0; }
 .mock .divider-label { margin: 14px 0 16px; font-size: 11px; color: var(--ink-3); border-top: 1px dashed var(--line); padding-top: 8px; }
 
-/* ── 업무 흐름 ── */
+/* ── 동작 흐름 ── */
 /* 다이어그램 뷰어는 iframe 폭 1280px 이상일 때만 카드를 오른쪽에 붙이므로 본문 폭을 벗어나 화면 폭을 쓴다 */
 body { overflow-x: clip; }
 .flow-frame { display: block; width: calc(100vw - 32px); margin-left: calc(50% - 50vw + 16px); height: calc(100vh - 120px); min-height: 720px; border: 1px solid var(--line); border-radius: var(--radius); }
