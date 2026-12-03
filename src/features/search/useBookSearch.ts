@@ -1,7 +1,7 @@
 import { useInfiniteQuery, type InfiniteData } from '@tanstack/react-query'
 import { searchBooks, type SearchResult } from '@/api/books'
 import { getNextPage, uniqueById } from './bookPages'
-import type { DetailSearchTarget } from './DetailSearchPopup'
+import type { DetailSearchTarget } from './useSearchConditions'
 
 // 조건이 바뀌면 다른 캐시를 보도록 조건 전체를 키에 넣는다.
 export function bookSearchKey(query: string, target: DetailSearchTarget | null) {

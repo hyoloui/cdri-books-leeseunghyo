@@ -1,18 +1,17 @@
 // 상세검색 버튼을 감싼 relative 요소를 기준으로 버튼 아래에 뜬다.
 import { useId } from 'react'
-import type { SearchTarget } from '@/api/books'
 import closeGrayIcon from '@/assets/icon-close-gray.svg'
 import { buttonStyles } from '@/components/buttonStyles'
 import Select from '@/components/Select'
 import { cn } from '@/lib/cn'
+import { detailSearchTargets, type DetailSearchTarget } from './useSearchConditions'
 
-export type DetailSearchTarget = Exclude<SearchTarget, 'isbn'>
-
-const targetOptions: { value: DetailSearchTarget; label: string }[] = [
-  { value: 'title', label: '제목' },
-  { value: 'person', label: '저자명' },
-  { value: 'publisher', label: '출판사' },
-]
+const targetLabels: Record<DetailSearchTarget, string> = {
+  title: '제목',
+  person: '저자명',
+  publisher: '출판사',
+}
+const targetOptions = detailSearchTargets.map((value) => ({ value, label: targetLabels[value] }))
 
 type Props = {
   target: DetailSearchTarget

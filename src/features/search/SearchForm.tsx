@@ -1,11 +1,10 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import DetailSearch from './DetailSearch'
-import type { DetailSearchTarget } from './DetailSearchPopup'
 import { useRecentSearchStore } from './recentSearchStore'
 import SearchBox from './SearchBox'
 import { bookSearchKey } from './useBookSearch'
-import { useSearchConditions } from './useSearchConditions'
+import { useSearchConditions, type DetailSearchTarget } from './useSearchConditions'
 
 export default function SearchForm() {
   const [{ q, target }, setConditions] = useSearchConditions()

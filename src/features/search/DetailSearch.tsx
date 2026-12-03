@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { buttonStyles } from '@/components/buttonStyles'
 import { cn } from '@/lib/cn'
-import DetailSearchPopup, { type DetailSearchTarget } from './DetailSearchPopup'
-import { useSearchConditions } from './useSearchConditions'
+import DetailSearchPopup from './DetailSearchPopup'
+import { useSearchConditions, type DetailSearchTarget } from './useSearchConditions'
 
 type Props = {
   // 검색을 실행했으면 true를 돌려준다(빈 검색어면 실행하지 않아 팝업을 닫지 않는다).
