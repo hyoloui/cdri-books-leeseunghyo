@@ -57,7 +57,7 @@ src/
   main.tsx                 QueryClient 기본 옵션
   index.css                @theme 토큰, 커서와 포커스 링
   vite-env.d.ts            환경 변수 타입 선언
-public/page-guide/         화면별 페이지 가이드 (정적 HTML, 업무 흐름 다이어그램 포함, 개발 서버 전용이라 빌드 결과물에서는 제외)
+public/page-guide/         화면별 페이지 가이드 (정적 HTML, 동작 흐름 다이어그램 포함, 개발 서버 전용이라 빌드 결과물에서는 제외)
 ```
 
 `public/page-guide/flow/`의 다이어그램 뷰어(`flow-viewer.js`, `flow-viewer.css`)에는 MIT 라이선스 코드가 들어 있고, 고지는 같은 폴더의 `LICENSE-flow-viewer.txt`에 있습니다.
