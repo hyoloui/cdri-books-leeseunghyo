@@ -20,7 +20,7 @@ CDRI 프런트엔드 사전과제로 만든 도서 검색 앱입니다(지원자
 
 | 화면 | 경로 | 주요 기능 |
 |---|---|---|
-| 도서 검색 | `/` | 전체 검색·상세 검색(제목, 저자명, 출판사), 10건씩 무한 스크롤, 항목을 펼쳐 소개·가격 확인, 구매하기 링크를 새 탭으로 열기 |
+| 도서 검색 | `/` | 전체 검색·상세 검색(제목, 저자명, 출판사), 10건씩 무한 스크롤, 항목을 펼쳐 소개·가격 확인, 구매하기로 도서 상세 페이지를 새 탭에서 열기 |
 | 내가 찜한 책 | `/wishlist` | 최근 찜한 순서대로 10개씩 표시, `localStorage`에 저장해 브라우저를 다시 열어도 유지 |
 
 <details>
@@ -39,7 +39,7 @@ CDRI 프런트엔드 사전과제로 만든 도서 검색 앱입니다(지원자
 </details>
 
 > [!NOTE]
-> 화면별 구성과 동작 흐름은 정적 페이지 가이드 문서에 정리했습니다. 여는 방법은 [2절](#2-실행-방법-및-환경-설정)에 있습니다.
+> 화면별 구성과 동작 흐름은 정적 페이지 가이드 문서에 정리했습니다. 여는 방법은 [2절](#2-실행-방법-및-환경-설정)의 "페이지 가이드 열기"에 있습니다.
 
 ---
 
@@ -104,9 +104,9 @@ npm run dev       # http://localhost:5173
 
 | 경로 | 역할 |
 |---|---|
-| `src/api/` | 카카오 책 검색 요청, 응답을 앱 전용 타입으로 변환 |
-| `src/features/<기능>/` | 한 기능(검색, 찜)에서만 쓰는 UI·훅·상태 |
-| `src/components/` | 두 화면이 함께 쓰거나 특정 기능에 묶이지 않는 범용 UI |
+| `src/api/` | 카카오 책 검색 요청과 오류 구분, 응답을 앱 전용 타입으로 바꾸는 변환 |
+| `src/features/<기능>/` | 한 기능(검색, 찜)에서만 쓰는 코드(UI·훅·상태·순수 함수) |
+| `src/components/` | 두 기능이 함께 쓰거나 특정 기능에 묶이지 않는 범용 UI |
 | `src/lib/` | 화면과 무관한 공용 유틸리티 (`cn`, `persist`, `useIntersection`) |
 | `src/pages/` | 라우트 단위 화면 (`Layout`, `SearchPage`, `WishlistPage`) |
 
@@ -115,12 +115,13 @@ npm run dev       # http://localhost:5173
 ```mermaid
 flowchart LR
   Search["SearchPage / SearchForm"] <-->|"q, target 동기화"| URL["URL 쿼리 (nuqs)"]
-  Search -->|"queryKey: books, q, target"| RQ["useBookSearch (TanStack Query)"]
+  Search -->|"queryKey: books, query, target"| RQ["useBookSearch (TanStack Query)"]
   RQ --> API["searchBooks / kakaoGet"]
   API -->|"fetch GET"| Kakao["카카오 책 검색 API"]
   Search --> Recent["recentSearchStore (persist)"]
   Search --> WishItem["WishBookItem"]
   WishPage["WishlistPage"] --> WishItem
+  WishPage -->|"건수 구독, 들어올 때 목록 한 번 읽기"| WishStore
   WishItem <-->|"selector 구독"| WishStore["wishlistStore (persist)"]
   Recent <--> LS["localStorage"]
   WishStore <--> LS
@@ -142,7 +143,7 @@ src/
 ├── assets/              # 아이콘 SVG 7개
 ├── components/          # BookItem, EmptyState, Header, ResultCount, Select, bookPrice, buttonStyles
 ├── features/
-│   ├── search/          # SearchForm, SearchBox, DetailSearch, useSearchConditions, useBookSearch, bookPages, 스토어
+│   ├── search/          # SearchForm, SearchBox, DetailSearch, DetailSearchPopup, useSearchConditions, useBookSearch, bookPages, recentKeywords, 스토어
 │   └── wishlist/        # wishlist, wishlistStore, WishBookItem
 ├── lib/                 # cn, persist, useIntersection
 ├── pages/               # Layout, SearchPage, WishlistPage
@@ -209,7 +210,7 @@ public/page-guide/       # 개발 서버 전용 정적 페이지 가이드
 ### 오류 대응·테스트
 
 - **오류·로딩·빈 상태** (`SearchPage.tsx`): 검색 중, 오프라인, 네트워크 오류, 읽지 못한 응답마다 한글 문구를 보여 줍니다. 다음 페이지가 실패하면 받은 목록은 그대로 두고 "다시 시도" 버튼을 보여 줍니다.
-- **단위 테스트 (7개 파일, 56개)**: 버그가 나기 쉬운 규칙(응답 변환, 가격 표시, 최근 검색어, 다음 페이지와 중복 제거, 찜 토글과 저장값 검증, 오류 문구와 재시도 조건, `cn`)은 순수 함수로 빼고, 요청 함수가 네트워크 오류·취소·실패 응답·읽지 못한 응답을 구분하는지는 `fetch`를 가짜로 바꿔 Vitest로 테스트합니다. 화면 흐름은 브라우저에서 수동으로 확인했습니다.
+- **단위 테스트 (7개 파일, 56개)**: 버그가 나기 쉬운 규칙(응답 변환, 가격 표시, 최근 검색어, 다음 페이지와 중복 제거, 찜 토글과 저장값 검증, 오류 문구와 재시도 조건, `cn`)은 순수 함수로 빼서 Vitest로 테스트하고, 요청 함수가 네트워크 오류·취소·실패 응답·읽지 못한 응답을 구분하는지는 `fetch`를 가짜로 바꿔 테스트합니다. 화면 흐름은 브라우저에서 수동으로 확인했습니다.
 
 <details>
 <summary>테스트 파일별 구성 (7개 파일, 56개)</summary>
