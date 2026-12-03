@@ -11,7 +11,7 @@
 ```
 src/
   api/
-    client.ts              카카오 요청 공통: 키 확인, 인증 헤더, 쿼리스트링, ApiError, 재시도 조건
+    client.ts              카카오 요청 공통: 키 확인, 인증 헤더, 쿼리스트링, ApiError·NetworkError, 재시도 조건
     client.test.ts
     books.ts               책 검색: 응답 타입, toBook, searchBooks
     books.test.ts
@@ -65,7 +65,7 @@ public/page-guide/         화면별 페이지 가이드 (정적 HTML, 업무 �
 ## 주요 파일
 
 - `api/client.ts`, `api/books.ts`: 요청은 `fetch` 하나로 보냅니다. 카카오 응답은 `toBook()`에서 앱 전용 `Book` 타입으로 한 번 바꾸므로, 화면과 저장소는 카카오 응답 형식을 모릅니다. `id`는 `isbn` 문자열이고, 비어 있으면 `url`을 씁니다.
-- `features/search/useSearchConditions.ts`: nuqs로 주소의 `q`와 `target`을 읽고 검증합니다. 허용하지 않은 `target`은 없는 값으로 읽습니다.
+- `features/search/useSearchConditions.ts`: nuqs로 주소의 `q`와 `target`을 읽고 검증합니다. 허용하지 않은 `target`은 없는 값으로 읽습니다. 상세 검색 조건 목록(`detailSearchTargets`)과 타입도 여기 두어 팝업이 같은 목록을 씁니다.
 - `features/search/useBookSearch.ts`: `useInfiniteQuery`로 10건씩 받습니다. queryKey에 조건 전체(`['books', { query, target }]`)를 넣고, `select`에서 페이지를 합치며 id로 중복을 지웁니다.
 - `features/search/bookPages.ts`: 다음 페이지 판정(`getNextPage`)과 id 중복 제거(`uniqueById`)를 순수 함수로 뺐습니다.
 - `features/search/SearchForm.tsx`: 전체 검색과 상세 검색이 같은 `runSearch`를 씁니다. 한쪽을 실행하면 다른 쪽 조건은 초기화됩니다.
