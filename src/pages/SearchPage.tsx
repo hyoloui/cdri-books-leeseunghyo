@@ -13,6 +13,10 @@ import {
 import WishBookItem from '@/features/wishlist/WishBookItem'
 import { useIntersection } from '@/lib/useIntersection'
 
+function notice(text: string) {
+  return <p className="mt-11 text-center text-caption text-text-secondary">{text}</p>
+}
+
 export default function SearchPage() {
   const [{ q, target }] = useSearchConditions()
   const searchKey = serializeSearchConditions({ q, target })
@@ -65,19 +69,13 @@ export default function SearchPage() {
     content = emptyState
   } else if (isPending && fetchStatus === 'paused') {
     // 오프라인이면 React Query가 요청을 멈추고 기다리므로 로딩 문구가 끝나지 않는다.
-    content = (
-      <p className="mt-11 text-center text-caption text-text-secondary">
-        인터넷에 연결되어 있지 않습니다.
-      </p>
-    )
+    content = notice('인터넷에 연결되어 있지 않습니다.')
   } else if (isPending) {
-    content = <p className="mt-11 text-center text-caption text-text-secondary">검색 중입니다.</p>
+    content = notice('검색 중입니다.')
   } else if (isLoadingError) {
-    content = (
-      <p className="mt-11 text-center text-caption text-text-secondary">
-        {/* fetch 자체가 실패하면 브라우저의 영문 메시지(TypeError)가 오므로 우리 문구로 바꾼다. */}
-        {error instanceof TypeError ? '네트워크 오류로 검색하지 못했습니다.' : error.message}
-      </p>
+    // fetch 자체가 실패하면 브라우저의 영문 메시지(TypeError)가 오므로 우리 문구로 바꾼다.
+    content = notice(
+      error instanceof TypeError ? '네트워크 오류로 검색하지 못했습니다.' : error.message,
     )
   } else if (data.books.length === 0) {
     content = emptyState
