@@ -147,8 +147,8 @@ export default function SearchPage() {
         </div>
       </div>
       {/* 건수 줄은 고정 영역 밖에 둬, 붙은 뒤에는 목록과 함께 영역 뒤로 지나가게 한다. */}
-      {/* 검색 중(오프라인 대기 포함)이나 첫 요청이 실패했을 때 "총 0건"이 비치지 않게 숨기되, invisible로 자리는 남겨 아래 문구가 움직이지 않게 한다. */}
-      <div className={cn('mt-6', q !== '' && (isPending || isLoadingError) && 'invisible')}>
+      {/* 건수는 받은 데이터가 있을 때만 보인다. 검색 중이나 첫 요청 실패 때 "총 0건"을 숨기되, invisible로 자리는 남겨 아래 문구가 움직이지 않게 한다. */}
+      <div className={cn('mt-6', q !== '' && data === undefined && 'invisible')}>
         <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} />
       </div>
       {content}
