@@ -23,6 +23,14 @@ export class NetworkError extends Error {
   }
 }
 
+// 응답은 받았지만 본문을 읽지 못했거나 모양이 예상과 다른 경우다. 영문 원래 오류 대신 이 안내를 보여 준다.
+export class InvalidResponseError extends Error {
+  constructor() {
+    super('검색 결과를 읽지 못했습니다.')
+    this.name = 'InvalidResponseError'
+  }
+}
+
 // 다시 보내면 나아질 수 있는 네트워크 오류와 5xx만 1번 재시도한다.
 // 4xx(키 오류, 잘못된 요청, 한도 초과)는 다시 보내도 결과가 같아 한도만 쓰고, 키 없음은 안내만 늦어진다.
 export function shouldRetry(failureCount: number, error: Error) {
@@ -61,6 +69,11 @@ export async function kakaoGet<T>(
   }
   if (!response.ok) throw new ApiError(response.status)
 
-  // 응답 모양은 실행 중에 검증하지 않고, 호출한 쪽이 넘긴 T로 본다.
-  return response.json() as Promise<T>
+  // 응답 모양은 여기서 검증하지 않고, 필요한 만큼 호출한 쪽이 확인한다.
+  try {
+    return (await response.json()) as T
+  } catch (error) {
+    if (signal?.aborted) throw error
+    throw new InvalidResponseError()
+  }
 }

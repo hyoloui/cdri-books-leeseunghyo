@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ApiError, kakaoGet, NetworkError, shouldRetry } from './client'
+import { ApiError, InvalidResponseError, kakaoGet, NetworkError, shouldRetry } from './client'
 
 describe('ApiError', () => {
   it('401이면 상태 코드 대신 키를 확인하라고 안내한다', () => {
@@ -40,6 +40,10 @@ describe('shouldRetry', () => {
   it('키 없음처럼 요청 전에 난 오류는 재시도하지 않는다', () => {
     expect(shouldRetry(0, new Error('VITE_KAKAO_REST_API_KEY가 없습니다.'))).toBe(false)
   })
+
+  it('응답을 읽지 못한 오류는 재시도하지 않는다', () => {
+    expect(shouldRetry(0, new InvalidResponseError())).toBe(false)
+  })
 })
 
 describe('kakaoGet', () => {
@@ -77,5 +81,29 @@ describe('kakaoGet', () => {
       name: 'ApiError',
       status: 500,
     })
+  })
+
+  it('본문이 JSON이 아니면 InvalidResponseError를 던진다', async () => {
+    vi.stubEnv('VITE_KAKAO_REST_API_KEY', 'test-key')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('<html></html>')))
+
+    const result = kakaoGet('/v3/search/book', { query: '한강' })
+    await expect(result).rejects.toBeInstanceOf(InvalidResponseError)
+    await expect(result).rejects.toThrow('검색 결과를 읽지 못했습니다.')
+  })
+
+  it('본문을 읽다 취소되면 원래 오류를 그대로 던진다', async () => {
+    vi.stubEnv('VITE_KAKAO_REST_API_KEY', 'test-key')
+    const abortError = new DOMException('aborted', 'AbortError')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ ok: true, json: () => Promise.reject(abortError) }),
+    )
+    const controller = new AbortController()
+    controller.abort()
+
+    await expect(kakaoGet('/v3/search/book', { query: '한강' }, controller.signal)).rejects.toBe(
+      abortError,
+    )
   })
 })

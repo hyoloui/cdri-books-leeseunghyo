@@ -1,4 +1,4 @@
-import { kakaoGet } from './client'
+import { InvalidResponseError, kakaoGet } from './client'
 
 export type KakaoDocument = {
   title: string
@@ -64,11 +64,15 @@ export async function searchBooks(
   { query, target, page, size }: SearchParams,
   signal?: AbortSignal,
 ): Promise<SearchResult> {
-  const data = await kakaoGet<KakaoResponse>(
+  const data = await kakaoGet<KakaoResponse | null>(
     '/v3/search/book',
     { query, target, page, size },
     signal,
   )
+  // 모양이 다르면 아래에서 영문 TypeError가 나므로, 그 전에 한글 안내로 바꾼다.
+  if (!Array.isArray(data?.documents) || typeof data.meta !== 'object' || data.meta === null) {
+    throw new InvalidResponseError()
+  }
   return {
     books: data.documents.map(toBook),
     isEnd: data.meta.is_end,
