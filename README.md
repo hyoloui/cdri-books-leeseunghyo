@@ -10,7 +10,7 @@
 
 CDRI 프런트엔드 사전과제로 만든 도서 검색 앱입니다(지원자 이승효).
 
-[1. 프로젝트 개요](#1-프로젝트-개요) · [2. 실행 방법 및 환경 설정](#2-실행-방법-및-환경-설정) · [3. 폴더 구조 및 주요 코드](#3-폴더-구조-및-주요-코드) · [4. 라이브러리 선택 이유](#4-라이브러리-선택-이유) · [5. 강조하고 싶은 기능](#5-강조하고-싶은-기능) · [6. 알려진 한계](#6-알려진-한계)
+[1. 프로젝트 개요](#1-프로젝트-개요) · [2. 실행 방법 및 환경 설정](#2-실행-방법-및-환경-설정) · [3. 폴더 구조 및 주요 코드](#3-폴더-구조-및-주요-코드) · [4. 라이브러리 선택 이유](#4-라이브러리-선택-이유) · [5. 강조하고 싶은 기능](#5-강조하고-싶은-기능) · [6. 제약 사항](#6-제약-사항)
 
 ---
 
@@ -20,8 +20,8 @@ CDRI 프런트엔드 사전과제로 만든 도서 검색 앱입니다(지원자
 
 | 화면 | 경로 | 주요 기능 |
 |---|---|---|
-| 도서 검색 | `/` | 전체 검색·상세 검색(제목, 저자명, 출판사), 10건씩 무한 스크롤, 펼침으로 소개·가격 확인, 구매하기 새 탭 열기 |
-| 내가 찜한 책 | `/wishlist` | 최근 찜한 순서대로 10개씩 표시, `localStorage` 유지로 브라우저 재실행 후에도 보존 |
+| 도서 검색 | `/` | 전체 검색·상세 검색(제목, 저자명, 출판사), 10건씩 무한 스크롤, 항목을 펼쳐 소개·가격 확인, 구매하기 링크를 새 탭으로 열기 |
+| 내가 찜한 책 | `/wishlist` | 최근 찜한 순서대로 10개씩 표시, `localStorage`에 저장해 브라우저를 다시 열어도 유지 |
 
 <details>
 <summary>사용 기술 스택 (<code>package.json</code> 기준)</summary>
@@ -49,9 +49,9 @@ Node 26이 필요합니다([`.nvmrc`](.nvmrc)).
 
 ### 빠른 시작
 
-1. Node 26 설치 및 패키지 설치
-2. `.env` 파일 생성 및 `VITE_KAKAO_REST_API_KEY` 입력
-3. 개발 서버 실행 후 `http://localhost:5173` 접속
+1. Node 26과 패키지를 설치합니다.
+2. `.env` 파일을 만들고 `VITE_KAKAO_REST_API_KEY`를 입력합니다.
+3. 개발 서버를 실행하고 `http://localhost:5173`에 접속합니다.
 
 ```bash
 nvm install       # nvm을 쓰는 경우, .nvmrc의 버전을 설치하고 전환
@@ -70,7 +70,7 @@ VITE_KAKAO_REST_API_KEY=<카카오 REST API 키>
 
 ### 실행 스크립트
 
-`npm run dev`를 실행한 뒤 `http://localhost:5173`을 엽니다(포트를 따로 설정하지 않아 Vite 기본값입니다).
+`npm run dev`를 실행한 뒤 `http://localhost:5173`을 엽니다(포트는 따로 설정하지 않아 Vite 기본값입니다).
 
 | 명령어 | 실행 내용 | 설명 |
 |---|---|---|
@@ -96,11 +96,11 @@ VITE_KAKAO_REST_API_KEY=<카카오 REST API 키>
 
 ## 3. 폴더 구조 및 주요 코드
 
-`src/`는 기능과 책임 기준으로 나눴습니다.
+`src/`는 기능과 책임을 기준으로 나눴습니다.
 
 | 경로 | 역할 |
 |---|---|
-| `src/api/` | 카카오 책 검색 요청과 앱 전용 타입 변환 |
+| `src/api/` | 카카오 책 검색 요청, 응답을 앱 전용 타입으로 변환 |
 | `src/features/<기능>/` | 한 기능(검색, 찜)에서만 쓰는 UI·훅·상태 |
 | `src/components/` | 두 화면이 함께 쓰거나 특정 기능에 묶이지 않는 범용 UI |
 | `src/lib/` | 화면과 무관한 공용 유틸리티 (`cn`, `persist`, `useIntersection`) |
@@ -161,7 +161,7 @@ public/page-guide/       # 개발 서버 전용 정적 페이지 가이드
 |---|---|---|
 | **React, React DOM, TanStack Query** | UI·서버 상태 | 과제가 정한 스택입니다. 검색 조건 전체를 `queryKey`에 넣어 조건이 바뀌면 이전 조건의 페이지가 섞이지 않게 했습니다. |
 | **React Router** | 라우팅 | 검색 조건을 주소에 두기로 해서 두 화면도 주소로 나눴습니다. TanStack Router는 화면 2개짜리 앱에 비해 설정과 개념이 많아 고르지 않았습니다. |
-| **nuqs** | URL 상태 | React Router만 쓰면 쿼리스트링 파싱·검증 함수를 직접 관리해야 해서 이 일을 맡겼습니다. |
+| **nuqs** | URL 상태 | React Router만 쓰면 쿼리스트링 파싱·검증 함수를 직접 관리해야 해서 그 일을 nuqs에 맡겼습니다. |
 | **Zustand (`persist`)** | 브라우저 상태 | 찜과 최근 검색어를 브라우저에 저장하고 selector로 필요한 값만 구독합니다. Context + `useReducer`로는 찜 하나가 바뀔 때 Context를 쓰는 모든 도서 항목이 다시 그려집니다. |
 | **Tailwind CSS v4, `@tailwindcss/vite`** | 스타일·빌드 | 시안의 색상과 글자 크기를 `@theme` 토큰으로 정의해 모든 컴포넌트가 같은 값을 씁니다. `@tailwindcss/vite`는 Tailwind를 Vite 빌드에 연결하는 플러그인입니다. |
 | **clsx, tailwind-merge** | 클래스 병합 | 조건에 따라 클래스를 합치고(`clsx`) 겹치는 Tailwind 클래스는 뒤의 것만 남기려고(`tailwind-merge`) 넣었습니다. 둘을 묶은 `cn()`은 클래스를 합치거나 바꾸는 곳에서만 씁니다. |
@@ -174,20 +174,20 @@ public/page-guide/       # 개발 서버 전용 정적 페이지 가이드
 
 ### 검색·탐색 흐름
 
-- **검색 조건을 주소에 반영** (`useSearchConditions.ts`, `SearchForm.tsx`, `lastSearchStore.ts`): `/?q=한강&target=person`처럼 주소가 조건을 들고 있어 새로고침이나 뒤로가기에도 같은 결과가 나옵니다. 찜 화면에 다녀오면 헤더의 "도서 검색" 탭이 마지막 검색 주소로 돌아갑니다.
+- **검색 조건을 주소에 반영** (`useSearchConditions.ts`, `SearchForm.tsx`, `lastSearchStore.ts`): `/?q=한강&target=person`처럼 주소에 조건이 담겨 있어 새로고침이나 뒤로가기에도 같은 결과가 나옵니다. 찜 화면에 다녀오면 헤더의 "도서 검색" 탭이 마지막 검색 주소로 돌아갑니다.
 - **무한 스크롤** (`useBookSearch.ts`, `bookPages.ts`, `lib/useIntersection.ts`): `useInfiniteQuery`와 `IntersectionObserver`로 10건씩 받습니다. 카카오 문서의 `page` 상한은 50이지만 50페이지에서 `is_end`가 어떻게 오는지는 문서에 없어, `is_end`가 `true`이거나 50페이지에 닿으면 멈춥니다. 같은 책이 다시 오면 `id`로 중복을 지웁니다.
 - **검색 기록** (`recentKeywords.ts`): 최근 검색어를 8개까지 브라우저에 남기고, 같은 검색어는 맨 앞으로 옮기며, 하나씩 지울 수 있습니다.
 
 ### 찜·상태 동기화
 
-- **찜 저장 및 탭 동기화** (`wishlistStore.ts`, `lib/persist.ts`): 카카오 API에 찜 저장 기능이 없어 찜한 시점의 책 정보를 Zustand `persist`로 `localStorage`에 저장합니다. 하트는 자기 책의 찜 여부만 구독하고, 다른 탭의 변경은 `storage` 이벤트로 다시 읽으며, 불러올 때 책 모양이 아니거나 `id`가 겹치는 항목만 버립니다.
-- **찜 화면에서 해제한 책** (`WishlistPage.tsx`): 하트를 해제해도 그 책은 화면을 떠날 때까지 목록에 남아, 다시 누르면 되살릴 수 있고 다시 찜한 책이 맨 위로 튀어 오르지 않습니다. 건수는 바로 줄고, 다른 탭에서 새로 찜한 책은 화면에 다시 들어와야 보입니다.
+- **찜 저장 및 탭 동기화** (`wishlistStore.ts`, `lib/persist.ts`): 카카오 API에 찜 저장 기능이 없어 찜한 시점의 책 정보를 Zustand `persist`로 `localStorage`에 저장합니다. 하트는 자기 책의 찜 여부만 구독하고, 다른 탭의 변경은 `storage` 이벤트로 다시 읽으며, 불러올 때 책 데이터 형식에 맞지 않거나 `id`가 겹치는 항목만 버립니다.
+- **찜 화면에서 해제한 책** (`WishlistPage.tsx`): 하트를 눌러 찜을 해제해도 그 책은 화면을 떠날 때까지 목록에 남아, 다시 누르면 되살릴 수 있고 다시 찜한 책이 맨 위로 튀어 오르지 않습니다. 건수는 바로 줄고, 다른 탭에서 새로 찜한 책은 화면에 다시 들어와야 보입니다.
 
 ### UI·접근성·성능
 
-- **검색 영역 상단 고정** (`SearchPage.tsx`): 스크롤하면 검색 줄이 화면 위에 붙고 붙었을 때만 그림자가 생깁니다. <kbd>Shift</kbd> + <kbd>Tab</kbd>으로 위쪽 항목에 포커스가 가도 고정 영역에 가리지 않습니다.
-- **접근성** (`index.css`, `Select.tsx`, `SearchPage.tsx`): 기본 포커스 링과 커서는 `index.css` 한 곳에서 주고, 모양이 다른 검색창과 셀렉트만 따로 그립니다. 셀렉트는 WAI-ARIA select-only combobox 패턴으로 직접 만들어 <kbd>↑</kbd> · <kbd>↓</kbd> · <kbd>Enter</kbd> · <kbd>Space</kbd> · <kbd>Esc</kbd>로 다루고, "다시 시도" 버튼은 다시 받는 동안 `aria-disabled`로 남겨 포커스를 지킵니다.
-- **긴 목록 대응** (`BookItem.tsx`): 이전 회사에서 목록 항목이 약 10,000개 수준으로 늘었을 때 브라우저가 버벅이는 일을 겪어 가상 스크롤을 검토했습니다. 이 앱은 카카오 API 제한으로 10건씩 최대 500건까지만 늘어 그 규모에 이르지 않으므로 과하다고 판단해 적용하지 않고, 대신 도서 항목에 `content-visibility: auto`를 줘서 화면 밖 항목의 레이아웃과 그리기를 브라우저가 건너뛰게 했습니다.
+- **검색 영역 상단 고정** (`SearchPage.tsx`): 스크롤하면 검색 줄이 화면 위에 붙고 붙었을 때만 그림자가 생깁니다. <kbd>Shift</kbd> + <kbd>Tab</kbd>으로 위쪽 항목에 포커스가 가도 고정 영역에 가려지지 않습니다.
+- **접근성** (`index.css`, `Select.tsx`, `SearchPage.tsx`): 기본 포커스 링과 커서는 `index.css` 한 곳에서 주고, 모양이 다른 검색창과 셀렉트만 따로 그립니다. 셀렉트는 WAI-ARIA select-only combobox 패턴으로 직접 만들어 <kbd>↑</kbd> · <kbd>↓</kbd> · <kbd>Enter</kbd> · <kbd>Space</kbd> · <kbd>Esc</kbd>로 다루고, "다시 시도" 버튼은 다시 불러오는 동안 `aria-disabled` 상태로 두어 포커스를 잃지 않게 합니다.
+- **긴 목록 대응** (`BookItem.tsx`): 이전 회사에서 목록 항목이 약 10,000개 수준으로 늘었을 때 브라우저가 버벅이는 일을 겪어 가상 스크롤을 검토했습니다. 이 앱은 카카오 API 제한으로 10건씩 최대 500건까지만 늘어 그 규모에 이르지 않으므로, 가상 스크롤은 과하다고 판단해 적용하지 않았습니다. 대신 도서 항목에 `content-visibility: auto`를 줘서 화면 밖 항목의 레이아웃과 그리기를 브라우저가 건너뛰게 했습니다.
 
 <details>
 <summary>120Hz 기기 기준 렌더링 측정 수치 (가짜 응답·개발 빌드)</summary>
@@ -198,13 +198,13 @@ public/page-guide/       # 개발 서버 전용 정적 페이지 가이드
 |---|---|
 | 500건일 때 다음 10건 추가 | 약 30ms |
 | 500건일 때 스크롤 프레임 중앙값 | 8.3ms (120Hz의 한 프레임 간격) |
-| 한 번에 400건씩 붙여 10,000건부터 | 프레임 시간 17~28ms로 증가 |
+| 한 번에 400건씩 붙여 늘렸을 때 10,000건부터 | 프레임 시간 17~28ms로 증가 |
 
 </details>
 
 ### 오류 대응·테스트
 
-- **오류·로딩·빈 상태** (`SearchPage.tsx`): 검색 중, 오프라인, 네트워크 오류, 읽지 못한 응답마다 한글 문구를 보입니다. 다음 페이지가 실패하면 받은 목록은 그대로 두고 "다시 시도" 버튼을 보입니다.
+- **오류·로딩·빈 상태** (`SearchPage.tsx`): 검색 중, 오프라인, 네트워크 오류, 읽지 못한 응답마다 한글 문구를 보여 줍니다. 다음 페이지가 실패하면 받은 목록은 그대로 두고 "다시 시도" 버튼을 보여 줍니다.
 - **단위 테스트 (7개 파일, 56개)**: 버그가 나기 쉬운 규칙(응답 변환, 가격 표시, 최근 검색어, 다음 페이지와 중복 제거, 찜 토글과 저장값 검증, 오류 문구와 재시도 조건, `cn`)은 순수 함수로 빼고, 요청 함수가 네트워크 오류·취소·실패 응답·읽지 못한 응답을 구분하는지는 `fetch`를 가짜로 바꿔 Vitest로 테스트합니다. 화면 흐름은 브라우저에서 수동으로 확인했습니다.
 
 <details>
@@ -213,7 +213,7 @@ public/page-guide/       # 개발 서버 전용 정적 페이지 가이드
 | 테스트 파일 | 검증 대상 | 테스트 수 |
 |---|---|---:|
 | [`src/api/client.test.ts`](src/api/client.test.ts) | `ApiError`, `shouldRetry`, `kakaoGet` (`fetch` 모킹) | 13 |
-| [`src/api/books.test.ts`](src/api/books.test.ts) | `toBook`, `searchBooks` 응답 모양 검증 | 5 |
+| [`src/api/books.test.ts`](src/api/books.test.ts) | `toBook`, `searchBooks` 응답 형식 검증 | 5 |
 | [`src/components/bookPrice.test.ts`](src/components/bookPrice.test.ts) | `hasDiscount`, `displayPrice`, `formatPrice` | 9 |
 | [`src/features/search/bookPages.test.ts`](src/features/search/bookPages.test.ts) | `getNextPage`, `uniqueById` | 6 |
 | [`src/features/search/recentKeywords.test.ts`](src/features/search/recentKeywords.test.ts) | `addKeyword`, `removeKeyword`, `toKeywords` | 10 |
@@ -224,13 +224,13 @@ public/page-guide/       # 개발 서버 전용 정적 페이지 가이드
 
 ---
 
-## 6. 알려진 한계
+## 6. 제약 사항
 
 | 영역 | 현재 동작 및 제약 |
 |---|---|
 | 화면 크기 | 1920 폭 데스크톱 시안에 맞춘 화면만 지원합니다. 반응형 시안이 없어 좁은 화면 대응은 하지 않았습니다. |
 | 검색 건수 | "총 N건"은 시안 문구대로 `total_count`를 그대로 보여 줍니다. 목록은 50페이지(최대 500건)에서 멈추므로 실제로 볼 수 있는 건수보다 클 수 있습니다. |
-| 스크롤 복원 | 새로 검색 후 뒤로가기 하면 스크롤이 맨 위로 갑니다. 검색 없이 두 화면만 오갈 때는 스크롤 위치가 복원됩니다. |
+| 스크롤 복원 | 새로 검색한 뒤 뒤로가기를 누르면 스크롤이 맨 위로 갑니다. 검색 없이 두 화면만 오갈 때는 스크롤 위치가 복원됩니다. |
 | 캐시 재요청 | 여러 페이지를 본 뒤 `staleTime`(5분)이 지나 다시 가져오면, 받아 둔 페이지를 1페이지부터 전부 다시 요청합니다(TanStack Query 소스로 확인했고 화면에서 재현하지는 않았습니다). |
 | 찜 데이터 갱신·버전 | 찜은 찜한 시점의 정보라 갱신되지 않고, `migrate`가 없어 `version`을 올리면 저장된 찜을 읽지 못해 빈 목록으로 시작합니다. |
 | API 키 노출 | API 키가 빌드된 JS와 요청 헤더에 드러납니다. 배포하지 않는 로컬 과제라 프록시 없이 구현했습니다. |
