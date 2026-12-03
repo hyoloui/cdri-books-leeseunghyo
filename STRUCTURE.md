@@ -11,7 +11,7 @@
 ```
 src/
   api/
-    client.ts              카카오 요청 공통: 키 확인, 인증 헤더, 쿼리스트링, ApiError·NetworkError, 재시도 조건
+    client.ts              카카오 요청 공통: 키 확인, 인증 헤더, 쿼리스트링, ApiError·NetworkError·InvalidResponseError, 재시도 조건
     client.test.ts
     books.ts               책 검색: 응답 타입, toBook, searchBooks
     books.test.ts
