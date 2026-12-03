@@ -112,7 +112,10 @@ export default function BookItem({ book, isWished, onToggleWish }: Props) {
           {/* truncate가 넘친 부분을 잘라 내므로 행간을 키워 g·y 아랫부분을 살린다. */}
           <h3 className="truncate text-title3 leading-6">{book.title}</h3>
           {/* 저자가 많아도 제목이 밀려 사라지지 않게 저자 폭을 제한한다. */}
-          <p className="max-w-50 shrink-0 truncate text-body2 leading-5 text-text-secondary">
+          <p
+            title={authors}
+            className="max-w-50 shrink-0 truncate text-body2 leading-5 text-text-secondary"
+          >
             {authors}
           </p>
         </div>
@@ -142,7 +145,13 @@ export default function BookItem({ book, isWished, onToggleWish }: Props) {
         <div className="flex items-center gap-4">
           {/* 긴 제목이 두 줄이 되면 행간 18px은 줄이 붙어 보여 24px로 넓히고, 늘어난 6px은 음수 마진으로 상쇄해 한 줄일 때의 배치는 그대로 둔다. */}
           <h3 className="-my-[3px] text-title3 leading-6">{book.title}</h3>
-          <p className="shrink-0 text-body2 text-text-subtitle">{authors}</p>
+          {/* 저자가 많아도 제목 칸이 좁아지지 않게 접힌 항목과 같은 폭으로 제한한다. truncate가 글자 아랫부분을 자르지 않게 행간을 20px로 넓히고, 늘어난 6px은 음수 마진으로 상쇄한다. */}
+          <p
+            title={authors}
+            className="-my-[3px] max-w-50 shrink-0 truncate text-body2 leading-5 text-text-subtitle"
+          >
+            {authors}
+          </p>
         </div>
         <h4 className="mt-[26px] text-body2-bold">책 소개</h4>
         <p className="mt-5 max-w-[370px] text-small leading-4">{book.contents}</p>
