@@ -11,7 +11,8 @@
 ```
 src/
   api/
-    client.ts              카카오 요청 공통: 키 확인, 인증 헤더, 쿼리스트링, ApiError
+    client.ts              카카오 요청 공통: 키 확인, 인증 헤더, 쿼리스트링, ApiError, 재시도 조건
+    client.test.ts
     books.ts               책 검색: 응답 타입, toBook, searchBooks
     books.test.ts
   assets/                  아이콘 SVG 7개
@@ -73,4 +74,4 @@ public/page-guide/         화면별 페이지 가이드 (정적 HTML, 업무 �
 - `components/BookItem.tsx`: 검색 결과와 찜 목록이 함께 쓰는 도서 항목입니다. 펼침 상태를 항목 안에 두어 여러 항목을 함께 펼칠 수 있습니다.
 - `lib/useIntersection.ts`: 목록 끝의 감시 요소가 화면 200px 앞까지 오면 콜백을 부르는 훅입니다. 검색과 찜 화면이 함께 씁니다.
 - `lib/persist.ts`: 쓰기가 실패해도 앱이 멈추지 않는 storage와, 다른 탭의 변경을 `storage` 이벤트로 다시 읽는 함수입니다. 찜과 최근 검색어 저장소가 함께 씁니다.
-- `main.tsx`: QueryClient 기본 옵션입니다. `staleTime`은 5분이고 창 포커스 때 자동 재요청을 껐습니다. 4xx 응답은 재시도하지 않고, 그 밖의 오류(500대·네트워크 등)는 1번만 재시도합니다. 하루 호출 한도를 아끼려는 설정입니다.
+- `main.tsx`: QueryClient 기본 옵션입니다. `staleTime`은 5분이고 창 포커스 때 자동 재요청을 껐습니다. 재시도 조건은 `api/client.ts`의 `shouldRetry`로, 500대 응답과 네트워크 오류만 1번 재시도하고 4xx 응답과 키 없음 오류는 재시도하지 않습니다. 하루 호출 한도를 아끼려는 설정입니다.
