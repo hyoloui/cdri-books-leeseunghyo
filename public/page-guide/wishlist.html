@@ -147,7 +147,7 @@
           <li class="point" data-n="5"><h3><span class="num">5</span>구매하기</h3><p>책의 상세 페이지를 새 탭으로 열어요.</p>
             <div class="cond"><b>조건·동작</b>찜할 때 저장한 <code>url</code>로 이동해요. 주소가 비어 있는 책은 같은 모양의 비활성 버튼으로 표시돼요. 근거: <code>src/components/BookItem.tsx:68-93</code></div></li>
           <li class="point" data-n="6"><h3><span class="num">6</span>상세보기(펼친 항목)</h3><p>'상세보기'를 누르면 책 소개와 가격이 자세히 표시돼요.</p>
-            <div class="cond"><b>조건·동작</b>할인이 없는 책은 원가 한 행만 표시돼요. 할인 중이면 원가에 취소선을 긋고 할인가를 함께 표시해요. 근거: <code>src/components/BookItem.tsx:128-170</code>, <code>src/components/bookPrice.ts:4-11</code></div></li>
+            <div class="cond"><b>조건·동작</b>할인이 없는 책은 원가 한 행만 표시돼요. 할인 중이면 원가에 취소선을 긋고 할인가를 함께 표시해요. 근거: <code>src/components/BookItem.tsx:131-179</code>, <code>src/components/bookPrice.ts:4-11</code></div></li>
           <li class="point" data-n="7"><h3><span class="num">7</span>목록 끝 감시 영역</h3><p>화면에는 보이지 않는 자리예요. 여기까지 스크롤하면 다음 10권이 표시돼요.</p>
             <div class="cond"><b>조건·동작</b>목록 끝이 화면 200px 앞까지 오면 표시할 개수에 10을 더해요. 이미 저장된 목록을 나눠 그리는 것이라 요청은 보내지 않아요. 근거: <code>src/pages/WishlistPage.tsx:8</code>, <code>:20-24</code>, <code>src/lib/useIntersection.ts:8-18</code></div></li>
           <li class="point" data-n="8"><h3><span class="num">8</span>빈 상태</h3><p>찜한 책이 하나도 없을 때 표시되는 안내예요.</p>
