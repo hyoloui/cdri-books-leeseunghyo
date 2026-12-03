@@ -73,10 +73,7 @@ export default function SearchPage() {
   } else if (isPending) {
     content = notice('검색 중입니다.')
   } else if (isLoadingError) {
-    // fetch 자체가 실패하면 브라우저의 영문 메시지(TypeError)가 오므로 우리 문구로 바꾼다.
-    content = notice(
-      error instanceof TypeError ? '네트워크 오류로 검색하지 못했습니다.' : error.message,
-    )
+    content = notice(error.message)
   } else if (data.books.length === 0) {
     content = emptyState
   } else {

@@ -15,11 +15,19 @@ export class ApiError extends Error {
   }
 }
 
-// 다시 보내면 나아질 수 있는 네트워크 오류(fetch의 TypeError)와 5xx만 1번 재시도한다.
+// fetch가 응답을 받지 못한 실패다. 코드에서 난 TypeError와 섞이지 않게 따로 구분한다.
+export class NetworkError extends Error {
+  constructor() {
+    super('네트워크 오류로 검색하지 못했습니다.')
+    this.name = 'NetworkError'
+  }
+}
+
+// 다시 보내면 나아질 수 있는 네트워크 오류와 5xx만 1번 재시도한다.
 // 4xx(키 오류, 잘못된 요청, 한도 초과)는 다시 보내도 결과가 같아 한도만 쓰고, 키 없음은 안내만 늦어진다.
 export function shouldRetry(failureCount: number, error: Error) {
   const isTransient =
-    error instanceof TypeError || (error instanceof ApiError && error.status >= 500)
+    error instanceof NetworkError || (error instanceof ApiError && error.status >= 500)
   return isTransient && failureCount < 1
 }
 
@@ -40,10 +48,17 @@ export async function kakaoGet<T>(
     if (value !== undefined) query.set(key, String(value))
   }
 
-  const response = await fetch(`${BASE_URL}${path}?${query}`, {
-    headers: { Authorization: `KakaoAK ${apiKey}` },
-    signal,
-  })
+  let response: Response
+  try {
+    response = await fetch(`${BASE_URL}${path}?${query}`, {
+      headers: { Authorization: `KakaoAK ${apiKey}` },
+      signal,
+    })
+  } catch (error) {
+    // 취소된 요청은 React Query가 취소로 알아보도록 원래 오류를 그대로 던진다.
+    if (signal?.aborted) throw error
+    throw new NetworkError()
+  }
   if (!response.ok) throw new ApiError(response.status)
 
   // 응답 모양은 실행 중에 검증하지 않고, 호출한 쪽이 넘긴 T로 본다.

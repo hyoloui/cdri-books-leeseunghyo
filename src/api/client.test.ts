@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { ApiError, shouldRetry } from './client'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { ApiError, kakaoGet, NetworkError, shouldRetry } from './client'
 
 describe('ApiError', () => {
   it('401이면 상태 코드 대신 키를 확인하라고 안내한다', () => {
@@ -17,8 +17,14 @@ describe('ApiError', () => {
 
 describe('shouldRetry', () => {
   it('네트워크 오류는 1번만 재시도한다', () => {
-    expect(shouldRetry(0, new TypeError('Failed to fetch'))).toBe(true)
-    expect(shouldRetry(1, new TypeError('Failed to fetch'))).toBe(false)
+    expect(shouldRetry(0, new NetworkError())).toBe(true)
+    expect(shouldRetry(1, new NetworkError())).toBe(false)
+  })
+
+  it('코드에서 난 TypeError는 재시도하지 않는다', () => {
+    expect(shouldRetry(0, new TypeError("Cannot read properties of undefined (reading 'map')"))).toBe(
+      false,
+    )
   })
 
   it('5xx는 1번만 재시도한다', () => {
@@ -33,5 +39,43 @@ describe('shouldRetry', () => {
 
   it('키 없음처럼 요청 전에 난 오류는 재시도하지 않는다', () => {
     expect(shouldRetry(0, new Error('VITE_KAKAO_REST_API_KEY가 없습니다.'))).toBe(false)
+  })
+})
+
+describe('kakaoGet', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.unstubAllGlobals()
+  })
+
+  it('fetch가 응답을 받지 못하면 NetworkError로 바꿔 던진다', async () => {
+    vi.stubEnv('VITE_KAKAO_REST_API_KEY', 'test-key')
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
+
+    const result = kakaoGet('/v3/search/book', { query: '한강' })
+    await expect(result).rejects.toBeInstanceOf(NetworkError)
+    await expect(result).rejects.toThrow('네트워크 오류로 검색하지 못했습니다.')
+  })
+
+  it('취소된 요청은 원래 오류를 그대로 던진다', async () => {
+    vi.stubEnv('VITE_KAKAO_REST_API_KEY', 'test-key')
+    const abortError = new DOMException('aborted', 'AbortError')
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(abortError))
+    const controller = new AbortController()
+    controller.abort()
+
+    await expect(kakaoGet('/v3/search/book', { query: '한강' }, controller.signal)).rejects.toBe(
+      abortError,
+    )
+  })
+
+  it('응답이 실패면 상태 코드를 담은 ApiError를 던진다', async () => {
+    vi.stubEnv('VITE_KAKAO_REST_API_KEY', 'test-key')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 500 })))
+
+    await expect(kakaoGet('/v3/search/book', { query: '한강' })).rejects.toMatchObject({
+      name: 'ApiError',
+      status: 500,
+    })
   })
 })
