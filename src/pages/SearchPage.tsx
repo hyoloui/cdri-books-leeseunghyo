@@ -15,6 +15,7 @@ import { useIntersection } from '@/lib/useIntersection'
 
 export default function SearchPage() {
   const [{ q, target }] = useSearchConditions()
+  const searchKey = serializeSearchConditions({ q, target })
   const {
     data,
     isPending,
@@ -49,8 +50,8 @@ export default function SearchPage() {
 
   // nuqs가 주소를 조금 늦게 쓰므로 window.location 대신 조건으로 쿼리스트링을 만든다.
   useEffect(() => {
-    setLastSearch(serializeSearchConditions({ q, target }))
-  }, [q, target, setLastSearch])
+    setLastSearch(searchKey)
+  }, [searchKey, setLastSearch])
 
   const emptyState = (
     <div className="mt-30">
@@ -85,7 +86,7 @@ export default function SearchPage() {
       <>
         {/* Shift+Tab으로 위쪽 항목에 포커스가 갈 때 고정된 검색 영역(붙었을 때 82px) 밑에 숨지 않게 한다. 포커스 링(4px)과 여유 6px을 더해 92px이다. */}
         {/* 같은 책이 다음 검색 결과에도 있으면 펼친 상태가 따라오므로, 조건이 바뀌면 목록을 새로 만들어 모두 접는다. */}
-        <ul key={serializeSearchConditions({ q, target })} className="mt-11 **:scroll-mt-23">
+        <ul key={searchKey} className="mt-11 **:scroll-mt-23">
           {data.books.map((book) => (
             <li key={book.id}>
               <WishBookItem book={book} />
@@ -144,7 +145,7 @@ export default function SearchPage() {
         <h2 className="text-title2 text-text-title">도서 검색</h2>
         <div className="mt-7">
           {/* URL의 검색 조건(q와 target)이 바뀌면 폼을 새로 만들어 입력창을 URL 값으로 맞춘다. */}
-          <SearchForm key={serializeSearchConditions({ q, target })} />
+          <SearchForm key={searchKey} />
         </div>
       </div>
       {/* 건수 줄은 고정 영역 밖에 둬, 붙은 뒤에는 목록과 함께 영역 뒤로 지나가게 한다. */}
