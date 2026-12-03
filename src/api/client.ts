@@ -10,6 +10,14 @@ export class ApiError extends Error {
   }
 }
 
+// 다시 보내면 나아질 수 있는 네트워크 오류(fetch의 TypeError)와 5xx만 1번 재시도한다.
+// 4xx(키 오류, 잘못된 요청, 한도 초과)는 다시 보내도 결과가 같아 한도만 쓰고, 키 없음은 안내만 늦어진다.
+export function shouldRetry(failureCount: number, error: Error) {
+  const isTransient =
+    error instanceof TypeError || (error instanceof ApiError && error.status >= 500)
+  return isTransient && failureCount < 1
+}
+
 export async function kakaoGet<T>(
   path: string,
   params: Record<string, string | number | undefined>,

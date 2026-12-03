@@ -1,0 +1,23 @@
+import { describe, expect, it } from 'vitest'
+import { ApiError, shouldRetry } from './client'
+
+describe('shouldRetry', () => {
+  it('네트워크 오류는 1번만 재시도한다', () => {
+    expect(shouldRetry(0, new TypeError('Failed to fetch'))).toBe(true)
+    expect(shouldRetry(1, new TypeError('Failed to fetch'))).toBe(false)
+  })
+
+  it('5xx는 1번만 재시도한다', () => {
+    expect(shouldRetry(0, new ApiError(500))).toBe(true)
+    expect(shouldRetry(1, new ApiError(503))).toBe(false)
+  })
+
+  it('4xx는 재시도하지 않는다', () => {
+    expect(shouldRetry(0, new ApiError(401))).toBe(false)
+    expect(shouldRetry(0, new ApiError(429))).toBe(false)
+  })
+
+  it('키 없음처럼 요청 전에 난 오류는 재시도하지 않는다', () => {
+    expect(shouldRetry(0, new Error('VITE_KAKAO_REST_API_KEY가 없습니다.'))).toBe(false)
+  })
+})
